@@ -1,29 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <!-- Link preview (WhatsApp, Facebook, LinkedIn, X) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Black Diamond">
     <meta property="og:url" content="https://black-diamond-seven.vercel.app/">
-    <meta property="og:title" content="Black Diamond | Executive Digital Showroom">
-    <meta property="og:description" content="Live stores, business apps, beauty, fashion and lifestyle catalogs, crafted to impress at first sight. By KS TECH LLC, Muscat.">
+    <meta property="og:title" content="Black Diamond | Websites, Online Stores and Business Apps">
+    <meta property="og:description" content="Live stores, business apps and design catalogs built for businesses in Oman. By KS TECH LLC, Muscat.">
     <meta property="og:image" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=3">
     <meta property="og:image:secure_url" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=3">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Black Diamond gold diamond logo with showroom photo">
+    <meta property="og:image:alt" content="Black Diamond logo">
     <meta itemprop="image" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=3">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Black Diamond | Executive Digital Showroom">
-    <meta name="twitter:description" content="Live stores, business apps, beauty, fashion and lifestyle catalogs. By KS TECH LLC, Muscat.">
+    <meta name="twitter:title" content="Black Diamond | Websites, Online Stores and Business Apps">
+    <meta name="twitter:description" content="Live stores, business apps and design catalogs. By KS TECH LLC, Muscat.">
     <meta name="twitter:image" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=3">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Black Diamond | Executive Portfolio & Catalog Hub</title>
-    <meta name="description" content="Black Diamond: a curated showroom of live stores, business apps and design catalogs.">
-    <meta name="theme-color" content="#0a0a0a">
-    <!-- Diamond icons -->
+    <title>Black Diamond | Websites, Online Stores and Business Apps</title>
+    <meta name="description" content="Black Diamond by KS TECH LLC: live stores, business apps and design catalogs for businesses in Oman.">
+    <meta name="theme-color" content="#c5dce4">
+    <meta name="color-scheme" content="light dark">
+    <!-- Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -32,470 +33,415 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Black Diamond">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <!-- Always open at the top: no remembered scroll position, no #section jump -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <!-- Always open at the top -->
     <script>
         (function () {
             try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
             if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
             window.scrollTo(0, 0);
             window.addEventListener('load', function () { window.scrollTo(0, 0); });
-            window.addEventListener('pageshow', function (e) { if (e.persisted) window.scrollTo(0, 0); });
         })();
     </script>
-    <!-- Apply saved theme before paint (no flash) -->
+    <!-- Saved theme before paint (light is default) -->
     <script>
         (function () {
-            try {
-                var t = localStorage.getItem('bd-theme');
-                if (t === 'light') document.documentElement.classList.remove('dark');
-            } catch (e) {}
+            try { if (localStorage.getItem('bd-theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
         })();
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
-                        darkhub: {
+                        bd: {
                             bg: 'rgb(var(--bg) / <alpha-value>)',
-                            surface: 'rgb(var(--surface) / <alpha-value>)',
+                            soft: 'rgb(var(--soft) / <alpha-value>)',
                             card: 'rgb(var(--card) / <alpha-value>)',
-                            border: 'rgb(var(--border) / <alpha-value>)',
-                            accent: 'rgb(var(--accent) / <alpha-value>)',
-                            muted: 'rgb(var(--muted) / <alpha-value>)',
+                            line: 'rgb(var(--line) / <alpha-value>)',
                             ink: 'rgb(var(--ink) / <alpha-value>)',
-                            rose: 'rgb(var(--rose) / <alpha-value>)'
+                            muted: 'rgb(var(--muted) / <alpha-value>)',
+                            sky: 'rgb(var(--sky) / <alpha-value>)',
+                            deep: 'rgb(var(--deep) / <alpha-value>)',
+                            btn: 'rgb(var(--btn) / <alpha-value>)',
+                            btnink: 'rgb(var(--btnink) / <alpha-value>)'
                         }
                     },
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Playfair Display"', 'serif']
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif']
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Light mode: ivory, champagne and rose gold */
+        /* Light: clean white with pale blue-grey */
         :root {
-            --bg: 250 246 240;
-            --surface: 255 251 245;
+            --bg: 247 249 250;
+            --soft: 233 241 244;
             --card: 255 255 255;
-            --border: 234 222 204;
-            --accent: 176 132 52;
-            --muted: 112 101 90;
-            --ink: 32 26 22;
-            --rose: 196 128 120;
-            --dot: 228 214 192;
-            --glow: 176 132 52;
+            --line: 221 230 234;
+            --ink: 14 26 34;
+            --muted: 91 107 116;
+            --sky: 197 220 228;
+            --deep: 46 85 102;
+            --btn: 14 26 34;
+            --btnink: 255 255 255;
         }
-        /* Dark mode: deep black and luxury gold */
+        /* Dark: deep navy */
         .dark {
-            --bg: 10 10 10;
-            --surface: 20 20 20;
-            --card: 26 26 26;
-            --border: 38 38 38;
-            --accent: 212 175 55;
-            --muted: 163 163 163;
-            --ink: 255 255 255;
-            --rose: 232 170 160;
-            --dot: 31 31 31;
-            --glow: 212 175 55;
+            --bg: 11 18 24;
+            --soft: 18 29 37;
+            --card: 21 33 42;
+            --line: 36 52 63;
+            --ink: 236 243 246;
+            --muted: 150 168 178;
+            --sky: 197 220 228;
+            --deep: 160 200 214;
+            --btn: 197 220 228;
+            --btnink: 11 18 24;
         }
+        html, body { background: rgb(var(--bg)); color: rgb(var(--ink)); }
+        body { -webkit-tap-highlight-color: transparent; transition: background-color .4s ease, color .4s ease; }
+        .it { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
+        h1, h2, h3 { letter-spacing: -0.025em; }
 
-        body {
-            background-color: rgb(var(--bg));
-            background-image: radial-gradient(rgb(var(--dot)) 1px, transparent 1px);
-            background-size: 32px 32px;
-            -webkit-tap-highlight-color: transparent;
-            transition: background-color .5s ease, color .5s ease;
-        }
+        /* Pill buttons with arrow */
+        .pill { display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .9rem; transition: transform .25s ease, background-color .25s ease, color .25s ease, border-color .25s ease; }
+        .pill .ar { transition: transform .25s ease; }
+        .pill:hover .ar { transform: translateX(4px); }
+        .pill-dark { background: rgb(var(--btn)); color: rgb(var(--btnink)); }
+        .pill-dark:hover { transform: translateY(-2px); }
+        .pill-line { border: 1px solid rgb(var(--line)); background: rgb(var(--card)); color: rgb(var(--ink)); }
+        .pill-line:hover { border-color: rgb(var(--ink)); }
 
-        /* Hero slideshow */
-        .hero-slide {
-            position: absolute; inset: 0;
-            background-size: cover; background-position: center;
-            opacity: 0; transform: scale(1);
-            transition: opacity 1.5s ease-in-out, transform 7s cubic-bezier(.25,.6,.35,1);
-        }
-        .hero-slide.active { opacity: 1; transform: scale(1.12); }
-        .ss-slide { background-image: url('img/sculpted-slice-logo.webp'), url('img/sculpted-slice-bg.jpg'); background-repeat: no-repeat; background-size: auto var(--lh, 28%), cover; background-position: center var(--ly, 4%), center; transform-origin: 50% 0; }
-        #heroCopy { margin-top: clamp(70px, 14vh, 150px); }
-        #heroShade { transition: opacity 1.2s ease; }
-        .ss-on #heroShade { opacity: .45; }
-        @media (prefers-reduced-motion: reduce) { .hero-slide, .hero-slide.active { transform: none; } }
-        .hero-dot { transition: all .4s ease; }
-        .hero-dot.active { width: 28px; background: rgb(var(--accent)); }
-
-        /* Gold title with slow shimmer */
-        .gold-title {
-            background: linear-gradient(110deg, #fde047 0%, #ca8a04 30%, #fff7d6 45%, #f5c6b8 55%, #ca8a04 70%, #fde047 100%);
-            background-size: 250% 100%;
-            -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 4px 16px rgba(0,0,0,.9));
-            animation: shimmer 7s linear infinite;
-        }
-        @keyframes shimmer { to { background-position: -250% 0; } }
-
-        /* Sparkles */
-        @keyframes sparkleTwinkle {
-            0%, 100% { opacity: .2; transform: scale(.6) rotate(0deg); }
-            50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
-        }
-        .sparkle-container { position: relative; display: inline-block; }
-        .sparkle {
-            position: absolute; background: #fde047; pointer-events: none;
-            clip-path: polygon(50% 0%, 61% 35%, 100% 50%, 61% 65%, 50% 100%, 39% 65%, 0% 50%, 39% 35%);
-            animation: sparkleTwinkle 2.5s ease-in-out infinite;
-        }
-        .sparkle-1 { width: 14px; height: 14px; top: -10px; left: 15%; }
-        .sparkle-2 { width: 10px; height: 10px; top: -14px; right: 25%; animation-delay: .8s; background: #fff; }
-        .sparkle-3 { width: 12px; height: 12px; bottom: -8px; left: 40%; animation-delay: 1.5s; background: #f5c6b8; }
-        .sparkle-4 { width: 9px; height: 9px; top: 30%; right: -12px; animation-delay: .4s; background: #fff; }
+        /* Logo strip marquee */
+        .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+        .marquee-track { display: flex; gap: 3rem; width: max-content; animation: marquee 32s linear infinite; }
+        @keyframes marquee { to { transform: translateX(-50%); } }
 
         /* Cards */
-        .bd-card {
-            position: relative;
-            transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease, border-color .4s ease;
-        }
-        .bd-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 24px 50px -18px rgb(var(--glow) / .45);
-        }
-        .bd-card img { transition: transform .9s cubic-bezier(.25,1,.5,1); }
-        /* Photos drift slowly like a film camera (Ken Burns); animated SVG cards keep their own motion */
-        .bd-card img:not([src$=".svg"]) { animation: kenburns 9s ease-in-out infinite alternate; animation-delay: var(--kb, 0s); }
-        @keyframes kenburns {
-            0%   { transform: scale(1.02) translate(0, 0); }
-            100% { transform: scale(1.24) translate(-5%, -4%); }
-        }
-        .bd-card:nth-child(even) img:not([src$=".svg"]) { animation-name: kenburns2; }
-        @keyframes kenburns2 {
-            0%   { transform: scale(1.24) translate(5%, 3%); }
-            100% { transform: scale(1.02) translate(0, 0); }
-        }
-        /* Light sweep across the image on hover */
-        .vtx { position: absolute; left: 0; bottom: 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; gap: 2px; padding: 26px 22px 12px 12px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.75); background: radial-gradient(120% 100% at 0% 100%, rgba(42,10,32,.6), rgba(42,10,32,0) 72%); }
-        .vtx.mid { top: 0; bottom: 0; width: 46%; justify-content: center; padding: 0 10px 0 14px; background: linear-gradient(90deg, rgba(20,8,16,.55), rgba(20,8,16,.2) 70%, rgba(20,8,16,0)); }
-        .vtx.right { left: auto; right: 0; align-items: flex-end; text-align: right; padding: 26px 12px 12px 22px; background: radial-gradient(120% 100% at 100% 100%, rgba(30,10,45,.65), rgba(30,10,45,0) 72%); }
-        .vtx b { font: italic 700 clamp(16px, 4.4vw, 20px)/1.05 "Playfair Display", serif; color: #ffd9e8; }
-        .vtx span { font-size: 8.5px; letter-spacing: .26em; text-transform: uppercase; color: #f3d27a; font-weight: 700; }
-        .vtx small { font: italic 500 9.5px/1.4 "Playfair Display", serif; color: #fde7ef; margin-top: 1px; }
-        .bd-card .sweep {
-            position: absolute; inset: 0; pointer-events: none;
-            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.28) 50%, transparent 70%);
-            transform: translateX(-120%);
-        }
-        .bd-card:hover .sweep { transform: translateX(120%); transition: transform 1.1s ease; }
-        /* Light sweep also passes on its own every few seconds, staggered card by card */
-        .bd-card.in .sweep { animation: autosweep 7s ease-in-out infinite; animation-delay: var(--sw, 1s); }
-        @keyframes autosweep { 0%, 70% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+        .bd-card { transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .3s ease; }
+        .bd-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -24px rgb(14 26 34 / .28); border-color: rgb(var(--deep) / .5); }
+        .bd-card img, .bd-card video { transition: transform .8s cubic-bezier(.25,1,.5,1); }
+        .bd-card:hover img, .bd-card:hover video { transform: scale(1.05); }
+        .vtx { position: absolute; left: 0; bottom: 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; gap: 2px; padding: 26px 22px 12px 14px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); background: radial-gradient(120% 100% at 0% 100%, rgba(14,26,34,.65), rgba(14,26,34,0) 72%); }
+        .vtx.mid { top: 0; bottom: 0; width: 46%; justify-content: center; background: linear-gradient(90deg, rgba(14,26,34,.6), rgba(14,26,34,0)); }
+        .vtx.right { left: auto; right: 0; align-items: flex-end; text-align: right; padding: 26px 14px 12px 22px; background: radial-gradient(120% 100% at 100% 100%, rgba(14,26,34,.65), rgba(14,26,34,0) 72%); }
+        .vtx b { font: italic 400 clamp(18px, 4.6vw, 22px)/1.05 "Instrument Serif", serif; }
+        .vtx span { font-size: 8.5px; letter-spacing: .24em; text-transform: uppercase; color: #c5dce4; font-weight: 700; }
+        .vtx small { font-size: 9.5px; line-height: 1.4; opacity: .9; margin-top: 1px; }
 
+        /* Filter chips */
+        .chip { transition: all .2s ease; }
+        .chip.active { background: rgb(var(--btn)); color: rgb(var(--btnink)); border-color: rgb(var(--btn)); }
 
-        /* ===== Themed floating effects on photo cards ===== */
-        .fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
-        .fx i {
-            position: absolute; bottom: -30px; font-style: normal; font-size: 22px; opacity: 0;
-            filter: drop-shadow(0 3px 6px rgba(0,0,0,.35));
-            animation: fxUp var(--d, 6s) ease-in infinite; animation-delay: var(--t, 0s);
-        }
-        @keyframes fxUp {
-            0%   { transform: translate(0, 0) rotate(0deg) scale(.7); opacity: 0; }
-            15%  { opacity: .95; }
-            60%  { transform: translate(var(--x, 14px), -140px) rotate(var(--r, 18deg)) scale(1); opacity: .9; }
-            100% { transform: translate(calc(var(--x, 14px) * -1), -260px) rotate(calc(var(--r, 18deg) * -1)) scale(.8); opacity: 0; }
-        }
-        /* cafe steam */
-        .fx .steam { width: 34px; height: 90px; bottom: 10px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,255,255,.7), rgba(255,255,255,0) 70%);
-            filter: blur(6px); animation: steam 4.5s ease-in-out infinite; animation-delay: var(--t, 0s); }
-        @keyframes steam { 0% { transform: translateY(20px) scaleX(.6); opacity: 0; } 35% { opacity: .8; } 100% { transform: translateY(-150px) scaleX(1.6) translateX(18px); opacity: 0; } }
-        /* car showroom light streaks */
-        .fx .streak { left: -40%; width: 40%; height: 3px; bottom: auto; border-radius: 3px; font-size: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,230,160,.95), transparent); filter: blur(.5px);
-            animation: streak 2.6s cubic-bezier(.6,0,.4,1) infinite; animation-delay: var(--t, 0s); }
-        @keyframes streak { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateX(380%); opacity: 0; } }
+        /* Number tags 01 to 04 */
+        .num { font: italic 400 2.4rem/1 "Instrument Serif", serif; color: rgb(var(--deep)); }
 
+        /* FAQ */
+        details summary { list-style: none; cursor: pointer; }
+        details summary::-webkit-details-marker { display: none; }
+        details .plus { transition: transform .3s ease; }
+        details[open] .plus { transform: rotate(45deg); }
 
-        /* Enquiry form fields */
-        .eq-input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgb(var(--border));
-            background: rgb(var(--bg)); color: rgb(var(--ink)); font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s; }
-        .eq-input:focus { border-color: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--accent) / .2); }
+        /* Form fields */
+        .eq-input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid rgb(var(--line)); background: rgb(var(--bg)); color: rgb(var(--ink)); font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s; }
+        .eq-input:focus { border-color: rgb(var(--deep)); box-shadow: 0 0 0 3px rgb(var(--sky) / .6); }
         .eq-input.bad { border-color: #ef4444; }
 
         /* Scroll reveal */
-        .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
         .reveal.in { opacity: 1; transform: none; }
 
-        /* Filter chips */
-        .chip.active, .chip.active:hover, .chip.active:focus {
-            background: rgb(var(--accent)) !important; color: #ffffff !important; border-color: rgb(var(--accent)) !important;
-            text-shadow: 0 1px 2px rgba(0,0,0,.25);
-            box-shadow: 0 8px 24px -8px rgb(var(--glow) / .6);
-        }
-
-        /* Gold divider */
-        .gold-line { height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--accent)), transparent); }
-
-        /* Theme toggle icon swap */
+        /* Theme icons */
         .dark .icon-sun { display: block; } .dark .icon-moon { display: none; }
         .icon-sun { display: none; } .icon-moon { display: block; }
 
-        #particles { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+        /* Hero visual float */
+        .float-a { animation: floatA 7s ease-in-out infinite; }
+        .float-b { animation: floatA 8s ease-in-out -3s infinite; }
+        @keyframes floatA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-
-        /* ===== Logo animation: liquid gold flow + slow 3D gem turn ===== */
-        .logo-gold {
-            background: linear-gradient(100deg,
-                rgb(var(--accent)) 0%, #f7e7b4 18%, rgb(var(--accent)) 34%,
-                #e8b4a8 50%, rgb(var(--accent)) 66%, #fff3cf 82%, rgb(var(--accent)) 100%);
-            background-size: 300% 100%;
-            -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: goldFlow 9s ease-in-out infinite;
-            padding-right: 4px;
-            -webkit-text-stroke: 0.7px rgb(var(--accent));
-            paint-order: stroke fill;
-        }
-        /* Light mode: deeper gold, bronze and rose tones so the word never fades into the ivory background */
-        html:not(.dark) .logo-gold {
-            background-image: linear-gradient(100deg,
-                #a87b2e 0%, #d9a94e 18%, #8a6224 34%,
-                #b9736a 50%, #8a6224 66%, #d9a94e 82%, #a87b2e 100%);
-            -webkit-text-stroke: 0.7px #7a5520;
-        }
-        @keyframes goldFlow {
-            0%   { background-position: 0% 50%; }
-            50%  { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        .logo-gem {
-            transform-style: preserve-3d;
-            filter: drop-shadow(0 0 6px rgb(var(--glow) / .55));
-            animation: gemTurn 7s cubic-bezier(.45,0,.2,1) infinite;
-        }
-        @keyframes gemTurn {
-            0%, 55%  { transform: perspective(200px) rotateY(0deg); }
-            100%     { transform: perspective(200px) rotateY(360deg); }
-        }
-        /* Letters drift in softly once on page load */
-        .logo-word, .logo-gold, .logo-gem { display: inline-block; }
-        .logo-word { animation: logoIn 1.2s cubic-bezier(.2,.8,.2,1) both; }
-        .logo-gold { animation: logoIn 1.2s .25s cubic-bezier(.2,.8,.2,1) both, goldFlow 9s 1.5s ease-in-out infinite; }
-        @keyframes logoIn {
-            from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
-            to   { opacity: 1; transform: none; filter: blur(0); }
-        }
+        /* Install app button */
+        #installBtn { animation: bdGlow 2.4s ease-in-out infinite; }
+        @keyframes bdGlow { 0%,100% { box-shadow: 0 12px 30px rgba(14,26,34,.35), 0 0 0 0 rgba(46,85,102,.45); } 50% { box-shadow: 0 12px 30px rgba(14,26,34,.35), 0 0 0 12px rgba(46,85,102,0); } }
+        #installBtn .bd-arrow { animation: bdBounce 1.6s ease-in-out infinite; }
+        @keyframes bdBounce { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+        .bd-standalone #installBtn { display: none !important; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
             .reveal { opacity: 1; transform: none; }
         }
-    /* ===== Install app button ===== */
-        #installBtn { animation: bdGlow 2.4s ease-in-out infinite; }
-        @keyframes bdGlow { 0%,100% { box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 0 rgba(212,175,55,.55); } 50% { box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 12px rgba(212,175,55,0); } }
-        #installBtn .bd-arrow { animation: bdBounce 1.6s ease-in-out infinite; }
-        @keyframes bdBounce { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
-        .bd-standalone #installBtn { display: none !important; }
-    
     </style>
 </head>
-<body class="text-darkhub-ink antialiased selection:bg-darkhub-accent selection:text-stone-950">
+<body class="font-sans antialiased selection:bg-bd-sky selection:text-bd-ink">
 
     <!-- Header -->
-    <header id="siteHeader" class="sticky top-0 z-50 bg-darkhub-bg/85 backdrop-blur-md border-b border-darkhub-border transition-all">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-            <a href="#" class="text-xl sm:text-2xl font-heading font-bold text-darkhub-ink tracking-tight flex items-center gap-2">
-                <svg class="logo-gem w-6 h-6 text-darkhub-accent" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9l4-6zm1.2 2L4.6 9h3.9l1.6-4H7.2zm5 0l-1.6 4h2.8L11.8 5h.4zm2.7 0l1.6 4h3.9l-2.6-4h-2.9zM4.9 11l5.6 6.7L8.4 11H4.9zm5.6 0l1.5 5.4 1.5-5.4h-3zm5.1 0l-2.1 6.7 5.6-6.7h-3.5z"/></svg>
-                <span class="logo-word">Black</span> <span class="logo-gold font-normal italic">Diamond</span>
+    <header id="siteHeader" class="sticky top-0 z-50 bg-bd-bg/85 backdrop-blur-md border-b border-transparent transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-bd-ink">
+                <svg class="w-6 h-6 text-bd-deep" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9l4-6zm1.2 2L4.6 9h3.9l1.6-4H7.2zm5 0l-1.6 4h2.8L11.8 5h.4zm2.7 0l1.6 4h3.9l-2.6-4h-2.9zM4.9 11l5.6 6.7L8.4 11H4.9zm5.6 0l1.5 5.4 1.5-5.4h-3zm5.1 0l-2.1 6.7 5.6-6.7h-3.5z"/></svg>
+                <span class="whitespace-nowrap">Black <span class="it text-[1.15em]">Diamond</span></span>
             </a>
-
-            <div class="flex items-center gap-2 sm:gap-6">
-                <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-widest text-darkhub-muted">
-                    <a href="#overview" class="hover:text-darkhub-accent transition-colors">Overview</a>
-                    <a href="#catalogs" class="hover:text-darkhub-accent transition-colors">All Catalogs</a>
-                    <a href="#catalogs" onclick="showGroup('E-commerce')" class="px-5 py-2.5 border border-darkhub-accent text-darkhub-accent rounded-lg font-bold hover:bg-darkhub-accent hover:text-stone-950 transition-all">E-commerce</a>
-                    <a href="#catalogs" onclick="showGroup('Gaming')" class="px-5 py-2.5 border border-darkhub-accent text-darkhub-accent rounded-lg font-bold hover:bg-darkhub-accent hover:text-stone-950 transition-all">Gaming</a>
-                    <a href="#enquire" class="px-6 py-2.5 bg-darkhub-accent text-stone-950 rounded-lg font-bold hover:brightness-110 transition-all shadow-lg">Enquire Now</a>
-                </nav>
-
-                <!-- Theme toggle -->
-                <button onclick="toggleTheme()" class="w-10 h-10 rounded-full border border-darkhub-border bg-darkhub-card flex items-center justify-center text-darkhub-accent hover:border-darkhub-accent hover:rotate-12 transition-all" aria-label="Switch light or dark mode" title="Light / Dark">
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-bd-muted">
+                <a href="#overview" class="hover:text-bd-ink transition-colors">Home</a>
+                <a href="#services" class="hover:text-bd-ink transition-colors">Services</a>
+                <a href="#catalogs" class="hover:text-bd-ink transition-colors">Our work</a>
+                <a href="#process" class="hover:text-bd-ink transition-colors">How we work</a>
+                <a href="#faq" class="hover:text-bd-ink transition-colors">FAQ</a>
+            </nav>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="toggleTheme()" class="w-10 h-10 rounded-full border border-bd-line bg-bd-card flex items-center justify-center text-bd-ink hover:border-bd-ink transition-all" aria-label="Switch light or dark mode" title="Light / Dark">
                     <svg class="icon-sun w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
                     <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
                 </button>
-
-                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-darkhub-muted hover:text-darkhub-accent focus:outline-none" aria-label="Toggle Menu">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span class="hidden sm:inline-flex"><a href="#enquire" class="pill pill-dark !py-2.5 !px-5">Let's talk <span class="ar">&rarr;</span></a></span>
+                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 flex items-center justify-center text-bd-ink" aria-label="Toggle Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
             </div>
         </div>
-
-        <div id="mobileMenu" class="hidden md:hidden bg-darkhub-surface border-b border-darkhub-border px-6 py-5 space-y-4 text-xs font-semibold uppercase tracking-widest">
-            <a href="#overview" onclick="toggleMobileMenu()" class="block text-darkhub-muted hover:text-darkhub-accent">Overview</a>
-            <a href="#catalogs" onclick="toggleMobileMenu()" class="block text-darkhub-muted hover:text-darkhub-accent">All Catalogs</a>
-            <a href="#catalogs" onclick="toggleMobileMenu(); showGroup('E-commerce')" class="block text-center w-full py-3 border border-darkhub-accent text-darkhub-accent rounded-lg font-bold">E-commerce</a>
-            <a href="#catalogs" onclick="toggleMobileMenu(); showGroup('Gaming')" class="block text-center w-full py-3 border border-darkhub-accent text-darkhub-accent rounded-lg font-bold">Gaming</a>
-            <a href="#enquire" onclick="toggleMobileMenu()" class="block text-center w-full py-3 bg-darkhub-accent text-stone-950 rounded-lg font-bold">Enquire Now</a>
+        <div id="mobileMenu" class="hidden md:hidden bg-bd-card border-b border-bd-line px-6 py-5 space-y-4 text-base font-medium">
+            <a href="#overview" onclick="toggleMobileMenu()" class="block text-bd-ink">Home</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block text-bd-ink">Services</a>
+            <a href="#catalogs" onclick="toggleMobileMenu()" class="block text-bd-ink">Our work</a>
+            <a href="#process" onclick="toggleMobileMenu()" class="block text-bd-ink">How we work</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block text-bd-ink">FAQ</a>
+            <a href="#enquire" onclick="toggleMobileMenu()" class="pill pill-dark w-full justify-center">Let's talk <span class="ar">&rarr;</span></a>
         </div>
     </header>
 
     <!-- Hero -->
-    <section id="overview" class="relative w-full h-[580px] sm:h-[680px] flex items-center justify-center text-center overflow-hidden">
-        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <div class="hero-slide active ss-slide" role="img" aria-label="Sculpted Slice by Maryam Baker"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1920&q=80');"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920&q=80');"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1920&q=80');"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1920&q=80');"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1920&q=80');"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1920&q=80');"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=80');"></div>
-            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80');"></div>
-            <!-- Soft overlay so text stays readable in both modes -->
-            <div id="heroShade" class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/70"></div>
-        </div>
-
-        <!-- Floating gold dust -->
-        <canvas id="particles"></canvas>
-
-        <div id="heroCopy" class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6">
-            <span class="reveal inline-block px-3 sm:px-4 py-1.5 bg-black/50 text-[#f3d27a] text-[10px] sm:text-xs font-bold tracking-widest uppercase rounded-full mb-4 sm:mb-6 border border-[#d4af37]/60 backdrop-blur-md shadow-lg">
-                Executive Digital Showroom
+    <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-12 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <span class="reveal inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">
+                <span class="w-2 h-2 rounded-full bg-bd-deep"></span> Websites &amp; Apps &middot; Muscat, Oman
             </span>
-            <h1 class="reveal text-4xl sm:text-6xl md:text-7xl font-heading font-extrabold leading-tight tracking-tight text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.95)] mb-4 sm:mb-6">
-                The <span class="sparkle-container"><span class="gold-title italic font-extrabold">Black Diamond</span><span class="sparkle sparkle-1"></span><span class="sparkle sparkle-2"></span><span class="sparkle sparkle-3"></span><span class="sparkle sparkle-4"></span></span> Portfolio
+            <h1 class="reveal mt-5 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl font-bold text-bd-ink">
+                Digital work that<br><span class="it font-normal text-bd-deep">sells for you</span>
             </h1>
-            <p class="reveal text-sm sm:text-lg md:text-xl text-stone-100 max-w-xl sm:max-w-2xl mx-auto mb-8 sm:mb-10 font-medium leading-relaxed italic drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] px-2">
-                A curated collection of live stores, business apps, beauty, fashion and lifestyle catalogs, crafted to impress at first sight.
+            <p class="reveal mt-6 text-base sm:text-lg text-bd-muted max-w-xl leading-relaxed">
+                Websites, online stores and business apps built for businesses in Oman. Open any live project below, try it yourself, then tell us what you need.
             </p>
-            <a href="#catalogs" class="reveal inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 bg-[#d4af37] text-stone-950 rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-yellow-400 transition-all shadow-[0_0_30px_rgba(212,175,55,0.45)] group active:scale-95">
-                Explore the Collection
-                <svg class="w-4 h-4 group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
-            </a>
+            <div class="reveal mt-8 flex flex-wrap gap-3">
+                <a href="#catalogs" class="pill pill-dark">See our work <span class="ar">&rarr;</span></a>
+                <a href="#enquire" class="pill pill-line">Contact us</a>
+            </div>
+            <!-- Stats -->
+            <div class="reveal mt-10 grid grid-cols-3 max-w-md divide-x divide-bd-line border-y border-bd-line">
+                <div class="py-4 pr-3">
+                    <div class="text-3xl sm:text-4xl font-bold text-bd-ink" data-count="total">0</div>
+                    <div class="text-xs text-bd-muted mt-1">Showcases</div>
+                </div>
+                <div class="py-4 px-3">
+                    <div class="text-3xl sm:text-4xl font-bold text-bd-ink" data-count="live">0</div>
+                    <div class="text-xs text-bd-muted mt-1">Live apps &amp; stores</div>
+                </div>
+                <div class="py-4 pl-3">
+                    <div class="text-3xl sm:text-4xl font-bold text-bd-ink" data-count="design">0</div>
+                    <div class="text-xs text-bd-muted mt-1">Design catalogs</div>
+                </div>
+            </div>
         </div>
 
-        <div id="heroDots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2"></div>
+        <!-- Hero visual -->
+        <div class="reveal relative">
+            <div class="rounded-[2rem] bg-bd-sky p-5 sm:p-8 aspect-[5/4] relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/40 blur-2xl"></div>
+                <div class="float-a relative rounded-2xl overflow-hidden shadow-2xl border border-white/60 bg-white w-[82%]">
+                    <div class="flex items-center gap-1.5 px-3 py-2 bg-white border-b border-slate-200">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                        <span class="ml-2 text-[10px] text-slate-500 truncate">daftar-gemkam.vercel.app</span>
+                    </div>
+                    <img src="img/daftar-dashboard.svg" alt="Daftar ERP dashboard" class="w-full block">
+                </div>
+                <div class="float-b absolute right-4 sm:right-8 bottom-4 sm:bottom-8 w-[38%] rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-white">
+                    <img src="img/sculpted-slice.jpg?v=2" alt="Sculpted Slice bakery menu" class="w-full aspect-[3/4] object-cover block">
+                </div>
+                <div class="absolute left-4 sm:left-8 bottom-5 sm:bottom-9 bg-white rounded-2xl shadow-xl px-4 py-3 max-w-[48%]">
+                    <div class="text-2xl sm:text-3xl font-bold text-[#0e1a22]">1 week</div>
+                    <div class="text-[11px] sm:text-xs text-slate-600 leading-snug">free trial on Daftar ERP, no card needed</div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <!-- Stats strip -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 -mt-10 relative z-30">
-        <div class="reveal grid grid-cols-3 bg-darkhub-card/95 backdrop-blur border border-darkhub-border rounded-2xl shadow-2xl divide-x divide-darkhub-border">
-            <div class="py-5 sm:py-7 text-center">
-                <div class="font-heading text-2xl sm:text-4xl font-extrabold text-darkhub-accent" data-count="total">0</div>
-                <div class="text-[10px] sm:text-xs uppercase tracking-widest text-darkhub-muted mt-1">Showcases</div>
-            </div>
-            <div class="py-5 sm:py-7 text-center">
-                <div class="font-heading text-2xl sm:text-4xl font-extrabold text-darkhub-accent" data-count="live">0</div>
-                <div class="text-[10px] sm:text-xs uppercase tracking-widest text-darkhub-muted mt-1">Live Apps & Stores</div>
-            </div>
-            <div class="py-5 sm:py-7 text-center">
-                <div class="font-heading text-2xl sm:text-4xl font-extrabold text-darkhub-accent" data-count="design">0</div>
-                <div class="text-[10px] sm:text-xs uppercase tracking-widest text-darkhub-muted mt-1">Design Catalogs</div>
-            </div>
+    <!-- Project strip -->
+    <section class="border-y border-bd-line bg-bd-card/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center gap-4">
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-muted shrink-0">Built and running in Oman</span>
+            <div class="marquee flex-1"><div id="strip" class="marquee-track text-lg sm:text-xl font-semibold text-bd-muted/80 whitespace-nowrap"></div></div>
         </div>
     </section>
 
-    <!-- Catalogs -->
-    <section id="catalogs" class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-16 sm:pb-24">
-        <div class="text-center mb-10 sm:mb-12 reveal">
-            <span class="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-darkhub-rose font-bold">Curated For You</span>
-            <h2 class="font-heading text-3xl sm:text-5xl font-extrabold text-darkhub-ink mt-3">The <span class="italic text-darkhub-accent">Collection</span></h2>
-            <div class="gold-line w-40 mx-auto mt-5"></div>
+    <!-- Services -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+        <div class="reveal max-w-2xl">
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">What we build</span>
+            <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Four ways to put your business <span class="it font-normal text-bd-deep">online</span></h2>
         </div>
+        <div id="svc" class="mt-12 grid sm:grid-cols-2 gap-5"></div>
+    </section>
 
-        <!-- Filter chips -->
-        <div id="filters" class="reveal flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 sm:mb-14"></div>
+    <!-- Our work (catalogs) -->
+    <section id="catalogs" class="bg-bd-soft py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">Selected work</span>
+                    <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Open it, try it, <span class="it font-normal text-bd-deep">then decide</span></h2>
+                    <p class="mt-4 text-bd-muted">Live apps and stores are real and working. Design catalogs show the look we can build for your brand.</p>
+                </div>
+            </div>
+            <div id="filters" class="reveal mt-10 flex flex-wrap gap-2"></div>
+            <div id="grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
 
-        <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    <!-- How we work -->
+    <section id="process" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+        <div class="reveal max-w-2xl">
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">How we work</span>
+            <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Four steps, <span class="it font-normal text-bd-deep">no surprises</span></h2>
+        </div>
+        <div id="steps" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="border-t border-bd-line">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+            <div class="reveal text-center">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">FAQ</span>
+                <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Questions people <span class="it font-normal text-bd-deep">ask first</span></h2>
+            </div>
+            <div id="faqList" class="mt-12 divide-y divide-bd-line border-y border-bd-line"></div>
+        </div>
+    </section>
+
+    <!-- Closing band -->
+    <section class="px-4 sm:px-6">
+        <div class="reveal max-w-7xl mx-auto rounded-[2rem] bg-[#0e1a22] text-white px-6 sm:px-14 py-14 sm:py-20 relative overflow-hidden">
+            <div class="absolute -right-20 -bottom-24 w-80 h-80 rounded-full bg-[#c5dce4]/20 blur-3xl"></div>
+            <h2 class="relative text-4xl sm:text-6xl font-bold leading-tight max-w-3xl">Tell us the job your business <span class="it font-normal text-[#c5dce4]">still does by hand</span></h2>
+            <p class="relative mt-5 text-white/70 max-w-xl">Bookings, invoices, orders, stock or a simple menu. We will show you a working version before you commit.</p>
+            <div class="relative mt-8 flex flex-wrap gap-3">
+                <a href="#enquire" class="pill bg-[#c5dce4] text-[#0e1a22] hover:-translate-y-0.5">Book a call <span class="ar">&rarr;</span></a>
+                <a href="https://wa.me/96897312049" target="_blank" rel="noopener" class="pill border border-white/30 text-white hover:border-white">WhatsApp us <span class="ar">&rarr;</span></a>
+            </div>
+        </div>
     </section>
 
     <!-- Enquiry form -->
-    <section id="enquire" class="max-w-3xl mx-auto px-4 sm:px-6 pb-20 sm:pb-28">
-        <div class="reveal bg-darkhub-card border border-darkhub-border rounded-3xl shadow-2xl p-6 sm:p-10 relative overflow-hidden">
-            <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-darkhub-accent/10 blur-2xl pointer-events-none"></div>
-            <div class="text-center mb-8">
-                <span class="text-[10px] sm:text-xs uppercase tracking-[0.3em] text-darkhub-rose font-bold">Let's Talk</span>
-                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-darkhub-ink mt-3">Enquire <span class="italic text-darkhub-accent">Now</span></h2>
-                <p class="text-darkhub-muted text-sm mt-3">Want a website or app like these? Leave your details and we will get back to you.</p>
-                <div class="gold-line w-32 mx-auto mt-5"></div>
+    <section id="enquire" class="max-w-3xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+        <div class="reveal bg-bd-card border border-bd-line rounded-3xl p-6 sm:p-10 shadow-sm">
+            <div class="mb-8">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">Let's talk</span>
+                <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-bd-ink">Send us your <span class="it font-normal text-bd-deep">enquiry</span></h2>
+                <p class="text-bd-muted text-sm mt-3">Want a website or app like these? Leave your details and we will get back to you.</p>
             </div>
             <form id="enqForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
                 <div class="sm:col-span-2">
-                    <label for="eqName" class="block text-xs font-bold uppercase tracking-widest text-darkhub-muted mb-2">Full name *</label>
+                    <label for="eqName" class="block text-xs font-semibold text-bd-muted mb-2">Full name *</label>
                     <input id="eqName" type="text" autocomplete="name" required class="eq-input" placeholder="Your name">
                 </div>
                 <div>
-                    <label for="eqEmail" class="block text-xs font-bold uppercase tracking-widest text-darkhub-muted mb-2">Email address *</label>
+                    <label for="eqEmail" class="block text-xs font-semibold text-bd-muted mb-2">Email address *</label>
                     <input id="eqEmail" type="email" autocomplete="email" required class="eq-input" placeholder="you@example.com">
                 </div>
                 <div>
-                    <label for="eqMobile" class="block text-xs font-bold uppercase tracking-widest text-darkhub-muted mb-2">Mobile number *</label>
+                    <label for="eqMobile" class="block text-xs font-semibold text-bd-muted mb-2">Mobile number *</label>
                     <input id="eqMobile" type="tel" autocomplete="tel" inputmode="tel" required class="eq-input" placeholder="+968 9XXX XXXX">
                 </div>
                 <div class="sm:col-span-2">
-                    <label for="eqTopic" class="block text-xs font-bold uppercase tracking-widest text-darkhub-muted mb-2">Interested in</label>
+                    <label for="eqTopic" class="block text-xs font-semibold text-bd-muted mb-2">Interested in</label>
                     <select id="eqTopic" class="eq-input"></select>
                 </div>
                 <div class="sm:col-span-2">
-                    <label for="eqMsg" class="block text-xs font-bold uppercase tracking-widest text-darkhub-muted mb-2">Message (optional)</label>
+                    <label for="eqMsg" class="block text-xs font-semibold text-bd-muted mb-2">Message (optional)</label>
                     <textarea id="eqMsg" rows="3" class="eq-input resize-none" placeholder="Tell us a little about your business"></textarea>
                 </div>
                 <p id="eqError" class="sm:col-span-2 hidden text-sm font-semibold text-red-500"></p>
                 <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
-                    <button type="submit" data-via="wa" class="flex items-center justify-center gap-2 py-4 rounded-xl bg-[#25d366] text-white text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all active:scale-[0.98] shadow-lg">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg>
+                    <button type="submit" data-via="wa" class="pill justify-center bg-[#25d366] text-white hover:brightness-105">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg>
                         Send on WhatsApp
                     </button>
-                    <button type="submit" data-via="mail" class="flex items-center justify-center gap-2 py-4 rounded-xl bg-darkhub-accent text-stone-950 text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all active:scale-[0.98] shadow-lg">
+                    <button type="submit" data-via="mail" class="pill pill-dark justify-center">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
                         Send by Email
                     </button>
                 </div>
-                <p id="eqOk" class="sm:col-span-2 hidden text-center text-sm font-semibold text-emerald-500">Thank you! Your message is ready to send. Please press send in WhatsApp or your email app.</p>
+                <p id="eqOk" class="sm:col-span-2 hidden text-center text-sm font-semibold text-emerald-600">Thank you! Your message is ready. Please press send in WhatsApp or your email app.</p>
             </form>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-darkhub-border py-12 bg-darkhub-surface text-center px-4">
-        <div class="font-heading text-2xl font-bold text-darkhub-ink">Black <span class="text-darkhub-accent italic font-normal">Diamond</span></div>
-        <div class="gold-line w-32 mx-auto my-5"></div>
-        <p class="text-xs uppercase tracking-widest text-darkhub-accent font-bold">Websites, online stores and business apps built for your brand</p>
-        <p class="text-xs text-darkhub-muted font-light mt-5">&copy; 2026 Black Diamond Portfolio Hub. All Rights Reserved.</p>
-        <p class="text-xs text-darkhub-muted font-light mt-2">Designed &amp; developed by <span class="text-darkhub-accent font-semibold">KS TECH LLC</span>, Muscat, Sultanate of Oman</p>
+    <footer class="border-t border-bd-line bg-bd-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
+            <div class="lg:col-span-2">
+                <div class="text-2xl font-bold text-bd-ink">Black <span class="it font-normal">Diamond</span></div>
+                <p class="mt-3 text-bd-muted max-w-sm">Websites, online stores and business apps built for your brand.</p>
+                <a href="#enquire" class="pill pill-dark mt-6">Let's talk <span class="ar">&rarr;</span></a>
+            </div>
+            <div>
+                <div class="font-semibold text-bd-ink mb-3">Explore</div>
+                <ul class="space-y-2 text-bd-muted">
+                    <li><a href="#services" class="hover:text-bd-ink">Services</a></li>
+                    <li><a href="#catalogs" class="hover:text-bd-ink">Our work</a></li>
+                    <li><a href="#process" class="hover:text-bd-ink">How we work</a></li>
+                    <li><a href="#faq" class="hover:text-bd-ink">FAQ</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="font-semibold text-bd-ink mb-3">Contact</div>
+                <ul class="space-y-2 text-bd-muted">
+                    <li>Al Khuwair, Muscat, Oman</li>
+                    <li><a href="https://wa.me/96897312049" target="_blank" rel="noopener" class="hover:text-bd-ink">+968 9731 2049</a></li>
+                    <li><a href="mailto:kzstech000@gmail.com" class="hover:text-bd-ink">kzstech000@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-bd-line">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-bd-muted">
+                <span>&copy; 2026 Black Diamond. All rights reserved.</span>
+                <span>Designed &amp; developed by <b class="text-bd-ink">KS TECH LLC</b>, Muscat, Sultanate of Oman</span>
+            </div>
+        </div>
     </footer>
 
     <!-- Install app (bottom right, always visible) -->
-    <button id="installBtn" onclick="installApp()" class="fixed bottom-5 right-5 z-[60] flex items-center gap-3 pl-3 pr-5 py-3 rounded-2xl bg-darkhub-accent text-stone-950 font-bold border-2 border-stone-950/20 hover:brightness-110 hover:-translate-y-1 transition-all" aria-label="Install the Black Diamond app">
-        <span class="w-10 h-10 rounded-xl bg-stone-950 text-darkhub-accent flex items-center justify-center">
+    <button id="installBtn" onclick="installApp()" class="fixed bottom-5 right-5 z-[60] flex items-center gap-3 pl-3 pr-5 py-3 rounded-2xl bg-[#0e1a22] text-white font-semibold border border-white/10 hover:-translate-y-1 transition-all" aria-label="Install the Black Diamond app">
+        <span class="w-10 h-10 rounded-xl bg-[#c5dce4] text-[#0e1a22] flex items-center justify-center">
             <svg class="bd-arrow w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
         </span>
         <span class="text-left leading-tight">
-            <span class="block text-sm sm:text-base uppercase tracking-wider">Install App</span>
-            <span class="block text-[11px] font-semibold opacity-80">Mobile &amp; Desktop</span>
+            <span class="block text-sm sm:text-base">Install App</span>
+            <span class="block text-[11px] font-medium text-white/70">Mobile &amp; Desktop</span>
         </span>
     </button>
 
     <!-- Install help (iPhone / browsers without one-tap install) -->
-    <div id="installHelp" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm items-end sm:items-center justify-center p-4" onclick="if(event.target===this)closeInstallHelp()">
-        <div class="w-full max-w-sm rounded-2xl bg-darkhub-card border border-darkhub-accent p-6 text-darkhub-ink shadow-2xl">
+    <div id="installHelp" class="hidden fixed inset-0 z-[70] bg-black/50 backdrop-blur-sm items-end sm:items-center justify-center p-4" onclick="if(event.target===this)closeInstallHelp()">
+        <div class="w-full max-w-sm rounded-2xl bg-bd-card border border-bd-line p-6 text-bd-ink shadow-2xl">
             <div class="flex items-center gap-3 mb-4">
                 <img src="/icon-192.png" alt="" class="w-12 h-12 rounded-xl">
-                <div><div class="font-heading text-xl font-bold">Install Black Diamond</div><div class="text-xs text-darkhub-muted">Free. Opens like a normal app.</div></div>
+                <div><div class="text-xl font-bold">Install Black Diamond</div><div class="text-xs text-bd-muted">Free. Opens like a normal app.</div></div>
             </div>
-            <ol id="installSteps" class="text-sm space-y-2 list-decimal pl-5 text-darkhub-ink"></ol>
-            <button onclick="closeInstallHelp()" class="mt-5 w-full py-3 rounded-xl bg-darkhub-accent text-stone-950 font-bold">Got it</button>
+            <ol id="installSteps" class="text-sm space-y-2 list-decimal pl-5"></ol>
+            <button onclick="closeInstallHelp()" class="mt-5 w-full pill pill-dark justify-center">Got it</button>
         </div>
     </div>
 
     <!-- Back to top -->
-    <button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-24 right-5 z-50 w-12 h-12 rounded-full bg-darkhub-accent text-stone-950 shadow-2xl flex items-center justify-center opacity-0 pointer-events-none transition-all hover:-translate-y-1" aria-label="Back to top">
+    <button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-24 right-5 z-50 w-12 h-12 rounded-full bg-bd-card border border-bd-line text-bd-ink shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all hover:-translate-y-1" aria-label="Back to top">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
     </button>
 
@@ -584,50 +530,37 @@
         ];
 
 
-        // ===== Themed floating effects for photo cards =====
-        function fxHTML(fx) {
-            if (!fx) return '';
-            if (fx === 'steam') return '<div class="fx">' + [30, 45, 60].map((l, k) => `<i class="steam" style="left:${l}%;--t:${k * 1.4}s"></i>`).join('') + '</div>';
-            if (fx === 'streak') return '<div class="fx">' + [22, 48, 70, 35].map((t, k) => `<i class="streak" style="top:${t}%;--t:${k * 0.65}s"></i>`).join('') + '</div>';
-            return '<div class="fx">' + fx.map((e, k) => {
-                const left = 8 + k * 15, d = 5 + (k % 3) * 1.2, t = k * 0.9, x = (k % 2 ? -1 : 1) * (10 + k * 3), r = (k % 2 ? -1 : 1) * 22;
-                return `<i style="left:${left}%;--d:${d}s;--t:${t}s;--x:${x}px;--r:${r}deg">${e}</i>`;
-            }).join('') + '</div>';
-        }
 
-        // ===== Render cards =====
+        // ===== Render work cards =====
         const grid = document.getElementById('grid');
         function cardHTML(c, i) {
-            const ring = c.live ? 'border-darkhub-accent/60' : 'border-darkhub-border';
-            const badge = c.badge ? `<span class="absolute top-3 right-3 z-10 text-[10px] uppercase tracking-widest font-bold px-2.5 py-1 bg-darkhub-accent text-stone-950 rounded-full shadow flex items-center gap-1.5">${c.live ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>' : ''}${c.badge}</span>` : '';
+            const status = c.live
+                ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 dark:bg-emerald-900/30 dark:text-emerald-300 px-2.5 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Live</span>'
+                : '<span class="text-[11px] font-semibold text-bd-muted bg-bd-soft px-2.5 py-1 rounded-full">Design catalog</span>';
+            const badge = c.badge && c.badge !== 'Live' ? `<span class="absolute top-3 right-3 z-10 text-[11px] font-semibold px-2.5 py-1 bg-white/95 text-[#0e1a22] rounded-full shadow">${c.badge}</span>` : '';
+            const media = c.video
+                ? `<video src="${c.video}" poster="${c.img}" autoplay muted loop playsinline preload="metadata" aria-label="${c.name}" class="w-full h-full object-cover"></video>`
+                : `<img src="${c.img}" alt="${c.name}" loading="lazy" class="w-full h-full object-cover">`;
             return `
-            <div class="bd-card reveal group bg-darkhub-card rounded-2xl overflow-hidden border ${ring} hover:border-darkhub-accent flex flex-col shadow-md" data-group="${c.group}" style="transition-delay:${(i % 3) * 90}ms; --kb:-${(i * 1.7) % 9}s; --sw:${1 + (i % 5) * 1.3}s">
+            <div class="bd-card reveal group bg-bd-card rounded-2xl overflow-hidden border border-bd-line flex flex-col relative" data-group="${c.group}" style="transition-delay:${(i % 3) * 80}ms">
                 ${badge}
-                <button onclick="shareCard(${i})" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-black/55 backdrop-blur text-white flex items-center justify-center hover:bg-darkhub-accent hover:text-stone-950 transition-all active:scale-90" aria-label="Share ${c.name}" title="Share">
+                <button onclick="shareCard(${i})" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-white/90 text-[#0e1a22] flex items-center justify-center shadow hover:bg-white transition-all active:scale-90" aria-label="Share ${c.name}" title="Share">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path stroke-linecap="round" d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
                 </button>
-                <div class="h-48 sm:h-56 w-full overflow-hidden relative">
-                    ${c.video ? `<video src="${c.video}" poster="${c.img}" autoplay muted loop playsinline preload="metadata" aria-label="${c.name}" class="w-full h-full object-cover"></video>` : `<img src="${c.img}" alt="${c.name}" loading="lazy" class="w-full h-full object-cover">`}
-                    ${c.img.endsWith('.svg') ? '' : '<div class="absolute inset-0 bg-gradient-to-t from-darkhub-card via-transparent to-transparent"></div>'}
-                    ${fxHTML(c.fx)}
+                <div class="h-52 sm:h-56 w-full overflow-hidden relative bg-bd-soft">
+                    ${media}
                     ${c.vtext ? `<div class="vtx ${c.vpos || ''}">${c.vtext}</div>` : ''}
-                    <div class="sweep"></div>
                 </div>
-                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                        <span class="text-[10px] uppercase tracking-widest text-darkhub-accent font-bold px-2 py-1 bg-darkhub-accent/10 rounded">${c.tag}</span>
-                        <h3 class="font-heading text-xl sm:text-2xl font-bold text-darkhub-ink mt-3 mb-1.5">${c.name}</h3>
-                        <p class="text-darkhub-muted text-xs sm:text-sm font-light leading-relaxed mb-6">${c.desc}</p>
+                <div class="p-5 sm:p-6 flex-1 flex flex-col">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-bd-deep">${c.tag}</span>
+                        ${status}
                     </div>
-                    <div class="flex gap-2">
-                    <a href="${encodeURI(c.url)}" target="_blank" rel="noopener" class="flex-1 flex items-center justify-center gap-2 py-3 bg-darkhub-bg border border-darkhub-border text-darkhub-ink rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-widest hover:bg-darkhub-accent hover:text-stone-950 hover:border-darkhub-accent transition-all active:scale-[0.98]">
-                        ${c.btn}
-                        <svg class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
-                    </a>
-                    <button type="button" onclick="enquireAbout(${i})" class="flex-1 flex items-center justify-center gap-2 py-3 bg-darkhub-accent text-stone-950 border border-darkhub-accent rounded-xl text-[11px] sm:text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all active:scale-[0.98]">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v11H8l-4 4z"/></svg>
-                        Enquire Now
-                    </button>
+                    <h3 class="text-xl sm:text-2xl font-bold text-bd-ink mt-3">${c.name}</h3>
+                    <p class="text-bd-muted text-sm leading-relaxed mt-2 mb-6 flex-1">${c.desc}</p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-bd-line">
+                        <a href="${encodeURI(c.url)}" target="_blank" rel="noopener" class="pill pill-dark !py-2.5 !px-4 !text-sm">${c.btn} <span class="ar">&rarr;</span></a>
+                        <button type="button" onclick="enquireAbout(${i})" class="text-sm font-semibold text-bd-ink hover:text-bd-deep inline-flex items-center gap-1">Enquire <span>&rarr;</span></button>
                     </div>
                 </div>
             </div>`;
@@ -638,7 +571,7 @@
         const groups = ['All', ...new Set(catalogs.map(c => c.group))];
         const filters = document.getElementById('filters');
         filters.innerHTML = groups.map((g, i) =>
-            `<button class="chip ${i === 0 ? 'active' : ''} px-4 sm:px-5 py-2 rounded-full border border-darkhub-border bg-darkhub-card text-darkhub-muted text-[11px] sm:text-xs font-semibold uppercase tracking-widest hover:border-darkhub-accent hover:text-darkhub-accent transition-all" data-g="${g}">${g}</button>`
+            `<button class="chip ${i === 0 ? 'active' : ''} px-4 py-2 rounded-full border border-bd-line bg-bd-card text-bd-ink text-sm font-medium hover:border-bd-ink" data-g="${g}">${g}</button>`
         ).join('');
         filters.addEventListener('click', e => {
             const btn = e.target.closest('.chip'); if (!btn) return;
@@ -648,15 +581,72 @@
             grid.querySelectorAll('.bd-card').forEach(card => {
                 const show = g === 'All' || card.dataset.group === g;
                 card.style.display = show ? '' : 'none';
-                if (show) { card.classList.remove('in'); requestAnimationFrame(() => card.classList.add('in')); }
+                if (show) card.classList.add('in');
             });
         });
-
-        // Used by the E-commerce button in the header
         function showGroup(g) {
             const chip = filters.querySelector(`.chip[data-g="${g}"]`);
             if (chip) chip.click();
         }
+
+        // ===== Project name strip (live projects first) =====
+        (function () {
+            const names = [...catalogs.filter(c => c.live), ...catalogs.filter(c => !c.live)].map(c => c.name);
+            const row = names.map(n => `<span class="inline-flex items-center gap-3"><svg class="w-3.5 h-3.5 opacity-60" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>${n}</span>`).join('');
+            document.getElementById('strip').innerHTML = row + row;
+        })();
+
+        // ===== Services 01 to 04 =====
+        const services = [
+            { t: 'Websites and digital menus', d: 'A fast, mobile-first site or menu that customers can open from a QR code or a WhatsApp link.',
+              p: [['Order on WhatsApp', 'customers pick items and send the order in one tap'], ['Your brand', 'your logo, photos, colours and OMR prices']],
+              tags: ['QR menu', 'Digital card', 'WhatsApp', 'Arabic & English'] },
+            { t: 'Online stores', d: 'Full stores with categories, cart, Cash on Delivery and an admin panel to manage products and orders.',
+              p: [['Sell every day', 'your store keeps taking orders while you sleep'], ['Easy to run', 'add products, prices and stock from your phone']],
+              tags: ['E-commerce', 'COD', 'Admin panel', 'OMR'] },
+            { t: 'Business apps', d: 'ERP, quotations and invoices, bookings and staff dashboards built around how your team already works.',
+              p: [['Less paperwork', 'bills, salaries, stock and approvals in one place'], ['Live status', 'see bookings, sales and balances in real time']],
+              tags: ['ERP', 'Invoicing', 'Bookings', 'Reports'] },
+            { t: 'Install, hosting and support', d: 'Every project installs like an app on mobile and desktop, and we keep it running after launch.',
+              p: [['App on every device', 'one tap install, no app store needed'], ['Monthly care', 'updates, fixes and backups handled for you']],
+              tags: ['Installable app', 'Hosting', 'Backups', 'AMC'] }
+        ];
+        document.getElementById('svc').innerHTML = services.map((s, i) => `
+            <div class="reveal bg-bd-card border border-bd-line rounded-2xl p-6 sm:p-8 flex flex-col" style="transition-delay:${(i % 2) * 90}ms">
+                <div class="num">0${i + 1}</div>
+                <h3 class="mt-5 text-2xl font-bold text-bd-ink">${s.t}</h3>
+                <p class="mt-3 text-bd-muted leading-relaxed">${s.d}</p>
+                <ul class="mt-5 space-y-3 text-sm">${s.p.map(x => `<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-bd-deep shrink-0"></span><span><b class="text-bd-ink">${x[0]}:</b> <span class="text-bd-muted">${x[1]}</span></span></li>`).join('')}</ul>
+                <div class="mt-6 pt-5 border-t border-bd-line flex flex-wrap gap-2">${s.tags.map(t => `<span class="text-xs font-medium px-3 py-1 rounded-full bg-bd-soft text-bd-muted">${t}</span>`).join('')}</div>
+            </div>`).join('');
+
+        // ===== How we work =====
+        const steps = [
+            ['Talk', 'A short call or visit to understand your business and what takes too much time today.'],
+            ['Demo', 'We show you a working sample built on your own name, menu or products.'],
+            ['Build', 'We finish it with you, test it on your phone and train your staff.'],
+            ['Support', 'Launch, install on your devices, then monthly care so it keeps running.']
+        ];
+        document.getElementById('steps').innerHTML = steps.map((s, i) => `
+            <div class="reveal border-t-2 border-bd-ink pt-6" style="transition-delay:${i * 80}ms">
+                <div class="text-sm font-semibold text-bd-deep">Step ${i + 1}</div>
+                <h3 class="mt-2 text-2xl font-bold text-bd-ink">${s[0]}</h3>
+                <p class="mt-3 text-bd-muted leading-relaxed">${s[1]}</p>
+            </div>`).join('');
+
+        // ===== FAQ =====
+        const faqs = [
+            ['Are these real working apps?', 'Yes. Cards marked Live are real apps and stores you can open and use now. Design catalogs show the look we can build for your brand.'],
+            ['Can I try before I pay?', 'Yes. You can test the live apps yourself, and Daftar ERP has a one week free trial. For your own project we show you a working demo first.'],
+            ['Does it work in Arabic?', 'Yes. We build in English and Arabic, and can add other languages when your customers need them.'],
+            ['Can it be installed on phones?', 'Yes. Our apps install on Android, iPhone and desktop straight from the browser, with no app store needed.'],
+            ['Who looks after it after launch?', 'We do. KS TECH LLC in Muscat offers monthly support for updates, fixes and backups.']
+        ];
+        document.getElementById('faqList').innerHTML = faqs.map(f => `
+            <details class="reveal group py-5">
+                <summary class="flex items-center justify-between gap-4 text-lg font-semibold text-bd-ink">${f[0]}<span class="plus w-8 h-8 rounded-full border border-bd-line flex items-center justify-center text-xl shrink-0">+</span></summary>
+                <p class="mt-3 text-bd-muted leading-relaxed pr-12">${f[1]}</p>
+            </details>`).join('');
 
         // ===== Share a card (phone share sheet, falls back to WhatsApp) =====
         function shareCard(i) {
@@ -676,6 +666,7 @@
         function runCounters() {
             document.querySelectorAll('[data-count]').forEach(el => {
                 const target = counts[el.dataset.count]; let n = 0;
+                if (!target) { el.textContent = 0; return; }
                 const step = () => { n++; el.textContent = n; if (n < target) setTimeout(step, 900 / target); };
                 step();
             });
@@ -694,71 +685,25 @@
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-        // ===== Hero slideshow with dots =====
-        const slides = document.querySelectorAll('.hero-slide');
-        const dotsWrap = document.getElementById('heroDots');
-        dotsWrap.innerHTML = [...slides].map((_, i) => `<button class="hero-dot w-2.5 h-2.5 rounded-full bg-white/60 ${i === 0 ? 'active' : ''}" aria-label="Slide ${i + 1}"></button>`).join('');
-        const dots = dotsWrap.querySelectorAll('.hero-dot');
-        let current = 0, timer;
-        function goTo(i) {
-            slides[current].classList.remove('active'); dots[current].classList.remove('active');
-            current = i;
-            slides[current].classList.add('active'); dots[current].classList.add('active');
-            slides[0].parentElement.closest('section').classList.toggle('ss-on', slides[current].classList.contains('ss-slide'));
+        // ===== Theme toggle =====
+        function toggleTheme() {
+            const dark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('bd-theme', dark ? 'dark' : 'light'); } catch (e) {}
+            document.querySelector('meta[name=theme-color]').setAttribute('content', dark ? '#0b1218' : '#c5dce4');
         }
-        function auto() { clearInterval(timer); timer = setInterval(() => goTo((current + 1) % slides.length), 4500); }
-        dots.forEach((d, i) => d.addEventListener('click', () => { goTo(i); auto(); }));
-        // Sculpted Slice logo sits in the free space above the hero text, on every screen size
-        const ssSlide = document.querySelector('.ss-slide');
-        function placeLogo() {
-            if (!ssSlide) return;
-            const hero = ssSlide.parentElement.getBoundingClientRect();
-            const copy = document.getElementById('heroCopy');
-            const badge = copy && copy.querySelector('span');
-            if (!badge) return;
-            const band = badge.getBoundingClientRect().top - hero.top;
-            let lh = band * 0.86 / 1.12;
-            lh = Math.min(lh, hero.width * 0.86 / 1.25);
-            lh = Math.max(90, lh);
-            const ly = Math.max(6, (band / 1.12 - lh) / 2);
-            ssSlide.style.setProperty('--lh', lh + 'px');
-            ssSlide.style.setProperty('--ly', ly + 'px');
-        }
-        placeLogo();
-        slides[0].parentElement.closest('section').classList.toggle('ss-on', slides[0].classList.contains('ss-slide'));
-        addEventListener('resize', placeLogo);
-        addEventListener('load', placeLogo);
-        setTimeout(placeLogo, 1600);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeLogo);
-        auto();
 
-        // ===== Floating gold dust in hero =====
-        (function () {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            const cv = document.getElementById('particles'), ctx = cv.getContext('2d');
-            let w, h, parts = [];
-            function size() { w = cv.width = cv.offsetWidth; h = cv.height = cv.offsetHeight; }
-            size(); window.addEventListener('resize', size);
-            const colors = ['253,224,71', '255,255,255', '245,198,184'];
-            for (let i = 0; i < 45; i++) parts.push({
-                x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + .4,
-                s: Math.random() * .4 + .15, a: Math.random(), c: colors[i % 3], d: Math.random() * .02 + .005
-            });
-            (function draw() {
-                ctx.clearRect(0, 0, w, h);
-                parts.forEach(p => {
-                    p.y -= p.s; p.a += p.d;
-                    if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
-                    const o = (Math.sin(p.a) + 1) / 2 * .8 + .1;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${p.c},${o})`;
-                    ctx.shadowBlur = 8; ctx.shadowColor = `rgba(${p.c},${o})`;
-                    ctx.fill();
-                });
-                requestAnimationFrame(draw);
-            })();
-        })();
+        // ===== Mobile menu =====
+        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
 
+        // ===== Back to top + header border =====
+        const toTop = document.getElementById('toTop'), header = document.getElementById('siteHeader');
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY > 500;
+            toTop.style.opacity = y ? '1' : '0';
+            toTop.style.pointerEvents = y ? 'auto' : 'none';
+            header.classList.toggle('border-bd-line', window.scrollY > 20);
+            header.classList.toggle('border-transparent', window.scrollY <= 20);
+        }, { passive: true });
 
         // ===== Enquiry form: sends the details to WhatsApp or email =====
         (function () {
@@ -816,24 +761,6 @@
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
 
-        // ===== Theme toggle =====
-        function toggleTheme() {
-            const dark = document.documentElement.classList.toggle('dark');
-            try { localStorage.setItem('bd-theme', dark ? 'dark' : 'light'); } catch (e) {}
-            document.querySelector('meta[name=theme-color]').setAttribute('content', dark ? '#0a0a0a' : '#faf6f0');
-        }
-
-        // ===== Mobile menu =====
-        function toggleMobileMenu() { document.getElementById('mobileMenu').classList.toggle('hidden'); }
-
-        // ===== Back to top + header shadow =====
-        const toTop = document.getElementById('toTop'), header = document.getElementById('siteHeader');
-        window.addEventListener('scroll', () => {
-            const y = window.scrollY > 500;
-            toTop.style.opacity = y ? '1' : '0';
-            toTop.style.pointerEvents = y ? 'auto' : 'none';
-            header.classList.toggle('shadow-xl', window.scrollY > 20);
-        }, { passive: true });
         // ===== Install app (PWA) =====
         let bdPrompt = null;
         const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
