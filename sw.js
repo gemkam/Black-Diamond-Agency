@@ -1,6 +1,6 @@
 // Black Diamond service worker: makes the site installable and opens offline.
-const CACHE = 'bd-v13';
-const CORE = ['/', '/index.html', '/manifest.json', '/tw.css?v=3', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/favicon-32.png'];
+const CACHE = 'bd-v14';
+const CORE = ['/', '/index.html', '/manifest.json', '/tw.css?v=4', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png', '/favicon-32.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

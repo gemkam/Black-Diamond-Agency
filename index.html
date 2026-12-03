@@ -50,7 +50,7 @@
         })();
     </script>
     <!-- Tailwind compiled ahead of time (fast load). Rebuild: npx tailwindcss@3 -i tw-src.css -o tw.css --minify -->
-    <link rel="stylesheet" href="/tw.css?v=3">
+    <link rel="stylesheet" href="/tw.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <style>
@@ -263,8 +263,9 @@
 
         /* Product card shades */
         .bd-card.tinted { background: radial-gradient(120% 70% at 100% 100%, color-mix(in srgb, var(--tint) 55%, #ffffff), transparent 70%), linear-gradient(180deg, var(--tint) 45%, color-mix(in srgb, var(--tint) 55%, #ffffff) 100%);
-            border: 1px solid color-mix(in srgb, var(--tint) 70%, #ffffff); box-shadow: 0 14px 30px -22px color-mix(in srgb, var(--tint) 80%, #5b3cc4); }
-        .bd-card.tinted:hover { box-shadow: 0 26px 50px -24px color-mix(in srgb, var(--tint) 60%, #5b3cc4); border-color: color-mix(in srgb, var(--tint) 40%, #7c5cf0); }
+            border: 1px solid color-mix(in srgb, var(--tint) 70%, #ffffff);
+            box-shadow: 0 1px 2px rgba(30,20,66,.06), 0 6px 12px -4px rgba(30,20,66,.10), 0 22px 40px -14px rgba(30,20,66,.22), 0 40px 70px -30px color-mix(in srgb, var(--tint) 70%, #5b3cc4); }
+        .bd-card.tinted:hover { box-shadow: 0 2px 4px rgba(30,20,66,.06), 0 12px 20px -6px rgba(30,20,66,.12), 0 34px 60px -18px rgba(30,20,66,.28), 0 60px 90px -36px color-mix(in srgb, var(--tint) 60%, #5b3cc4); border-color: color-mix(in srgb, var(--tint) 40%, #7c5cf0); }
         .bd-card.tinted .border-t { border-color: color-mix(in srgb, var(--tint) 80%, #ffffff); }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -409,7 +410,7 @@
                 </div>
             </div>
             <div id="filters" class="reveal mt-10 flex flex-wrap gap-2"></div>
-            <div id="grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <div id="grid" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"></div>
         </div>
     </section>
 
