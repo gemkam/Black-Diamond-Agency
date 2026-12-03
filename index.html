@@ -27,6 +27,12 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
     <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <!-- Installable app (PWA) -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Black Diamond">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <!-- Always open at the top: no remembered scroll position, no #section jump -->
     <script>
         (function () {
@@ -290,6 +296,13 @@
             *, *::before, *::after { animation: none !important; transition: none !important; }
             .reveal { opacity: 1; transform: none; }
         }
+    /* ===== Install app button ===== */
+        #installBtn { animation: bdGlow 2.4s ease-in-out infinite; }
+        @keyframes bdGlow { 0%,100% { box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 0 rgba(212,175,55,.55); } 50% { box-shadow: 0 10px 30px rgba(0,0,0,.45), 0 0 0 12px rgba(212,175,55,0); } }
+        #installBtn .bd-arrow { animation: bdBounce 1.6s ease-in-out infinite; }
+        @keyframes bdBounce { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+        .bd-standalone #installBtn { display: none !important; }
+    
     </style>
 </head>
 <body class="text-darkhub-ink antialiased selection:bg-darkhub-accent selection:text-stone-950">
@@ -458,8 +471,31 @@
         <p class="text-xs text-darkhub-muted font-light mt-2">Designed &amp; developed by <span class="text-darkhub-accent font-semibold">KS TECH LLC</span>, Muscat, Sultanate of Oman</p>
     </footer>
 
+    <!-- Install app (bottom right, always visible) -->
+    <button id="installBtn" onclick="installApp()" class="fixed bottom-5 right-5 z-[60] flex items-center gap-3 pl-3 pr-5 py-3 rounded-2xl bg-darkhub-accent text-stone-950 font-bold border-2 border-stone-950/20 hover:brightness-110 hover:-translate-y-1 transition-all" aria-label="Install the Black Diamond app">
+        <span class="w-10 h-10 rounded-xl bg-stone-950 text-darkhub-accent flex items-center justify-center">
+            <svg class="bd-arrow w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+        </span>
+        <span class="text-left leading-tight">
+            <span class="block text-sm sm:text-base uppercase tracking-wider">Install App</span>
+            <span class="block text-[11px] font-semibold opacity-80">Mobile &amp; Desktop</span>
+        </span>
+    </button>
+
+    <!-- Install help (iPhone / browsers without one-tap install) -->
+    <div id="installHelp" class="hidden fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm items-end sm:items-center justify-center p-4" onclick="if(event.target===this)closeInstallHelp()">
+        <div class="w-full max-w-sm rounded-2xl bg-darkhub-card border border-darkhub-accent p-6 text-darkhub-ink shadow-2xl">
+            <div class="flex items-center gap-3 mb-4">
+                <img src="/icon-192.png" alt="" class="w-12 h-12 rounded-xl">
+                <div><div class="font-heading text-xl font-bold">Install Black Diamond</div><div class="text-xs text-darkhub-muted">Free. Opens like a normal app.</div></div>
+            </div>
+            <ol id="installSteps" class="text-sm space-y-2 list-decimal pl-5 text-darkhub-ink"></ol>
+            <button onclick="closeInstallHelp()" class="mt-5 w-full py-3 rounded-xl bg-darkhub-accent text-stone-950 font-bold">Got it</button>
+        </div>
+    </div>
+
     <!-- Back to top -->
-    <button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-darkhub-accent text-stone-950 shadow-2xl flex items-center justify-center opacity-0 pointer-events-none transition-all hover:-translate-y-1" aria-label="Back to top">
+    <button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-24 right-5 z-50 w-12 h-12 rounded-full bg-darkhub-accent text-stone-950 shadow-2xl flex items-center justify-center opacity-0 pointer-events-none transition-all hover:-translate-y-1" aria-label="Back to top">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
     </button>
 
@@ -798,6 +834,35 @@
             toTop.style.pointerEvents = y ? 'auto' : 'none';
             header.classList.toggle('shadow-xl', window.scrollY > 20);
         }, { passive: true });
+        // ===== Install app (PWA) =====
+        let bdPrompt = null;
+        const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone()) document.documentElement.classList.add('bd-standalone');
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+        }
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); bdPrompt = e; });
+        window.addEventListener('appinstalled', () => { bdPrompt = null; document.documentElement.classList.add('bd-standalone'); });
+        async function installApp() {
+            if (bdPrompt) {
+                bdPrompt.prompt();
+                try { await bdPrompt.userChoice; } catch (e) {}
+                bdPrompt = null;
+                return;
+            }
+            const ua = navigator.userAgent;
+            const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const mac = /Macintosh/i.test(ua) && !ios;
+            const safari = /Safari/i.test(ua) && !/Chrome|CriOS|Edg|FxiOS|Android/i.test(ua);
+            let steps;
+            if (ios) steps = ['Tap the <b>Share</b> button (square with arrow) in Safari.', 'Scroll down and tap <b>Add to Home Screen</b>.', 'Tap <b>Add</b>. Black Diamond is now on your home screen.'];
+            else if (mac && safari) steps = ['In Safari open the <b>File</b> menu (or Share button).', 'Choose <b>Add to Dock</b>.', 'Click <b>Add</b>. Open it from your Dock like any app.'];
+            else if (/Android/i.test(ua)) steps = ['Tap the <b>&#8942;</b> menu in Chrome (top right).', 'Tap <b>Install app</b> or <b>Add to Home screen</b>.', 'Tap <b>Install</b>.'];
+            else steps = ['Open this page in <b>Chrome</b> or <b>Edge</b>.', 'Click the <b>install icon</b> at the right end of the address bar (or menu &#8942; then <b>Install Black Diamond</b>).', 'Click <b>Install</b>. It opens in its own window with a desktop shortcut.'];
+            document.getElementById('installSteps').innerHTML = steps.map(x => '<li>' + x + '</li>').join('');
+            const m = document.getElementById('installHelp'); m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeInstallHelp() { const m = document.getElementById('installHelp'); m.classList.add('hidden'); m.classList.remove('flex'); }
     </script>
 </body>
 </html>
