@@ -50,7 +50,7 @@
         })();
     </script>
     <!-- Tailwind compiled ahead of time (fast load). Rebuild: npx tailwindcss@3 -i tw-src.css -o tw.css --minify -->
-    <link rel="stylesheet" href="/tw.css?v=5">
+    <link rel="stylesheet" href="/tw.css?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <style>
@@ -268,10 +268,11 @@
         .bd-card.tinted:hover { box-shadow: 0 2px 4px rgba(30,20,66,.06), 0 12px 20px -6px rgba(30,20,66,.12), 0 34px 60px -18px rgba(30,20,66,.28), 0 60px 90px -36px color-mix(in srgb, var(--tint) 60%, #5b3cc4); border-color: color-mix(in srgb, var(--tint) 40%, #7c5cf0); }
         .bd-card.tinted .border-t { border-color: color-mix(in srgb, var(--tint) 80%, #ffffff); }
         /* ===== Visual sections ===== */
+        .anim-zone:not(.on) *, .hero:not(.on) .aurora i, .hero:not(.on) .marquee-track { animation-play-state: paused !important; }
         .chips-row { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
         .chips-track { display: flex; gap: 12px; width: max-content; animation: marquee 40s linear infinite; will-change: transform; }
         .chips-track.rev { animation-direction: reverse; animation-duration: 46s; }
-        .chip-x { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid #e6dcff; font-weight: 600; font-size: 14px; color: #1e1442; white-space: nowrap; box-shadow: 0 6px 14px -10px rgba(91,60,196,.5); }
+        .chip-x { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid #e6dcff; font-weight: 600; font-size: 14px; color: #1e1442; white-space: nowrap; }
         .chip-x svg { width: 18px; height: 18px; color: #5b3cc4; }
         .viz-card { box-shadow: 0 1px 2px rgba(30,20,66,.06), 0 6px 12px -4px rgba(30,20,66,.10), 0 22px 40px -14px rgba(30,20,66,.2); border: 1px solid #fff; }
         .tinted-soft { --tint: #e6d9ff; background: linear-gradient(180deg, var(--tint), color-mix(in srgb, var(--tint) 40%, #ffffff)); }
@@ -435,13 +436,13 @@
     </section>
 
     <!-- Capability chips (two rows moving opposite ways) -->
-    <section class="py-10 overflow-hidden" aria-label="What we build">
+    <section class="py-10 overflow-hidden anim-zone" aria-label="What we build">
         <div class="chips-row"><div class="chips-track" id="chipsA"></div></div>
         <div class="chips-row mt-3"><div class="chips-track rev" id="chipsB"></div></div>
     </section>
 
     <!-- Insights: animated charts -->
-    <section id="insights" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <section id="insights" class="anim-zone max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <div class="reveal max-w-2xl">
             <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">At a glance</span>
             <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">The portfolio in <span class="it font-normal grad-text">numbers</span></h2>
@@ -496,7 +497,7 @@
     </section>
 
     <!-- Services -->
-    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
+    <section id="services" class="anim-zone max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
         <div class="reveal max-w-2xl">
             <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">Services</span>
             <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">What we can <span class="it font-normal grad-text">build for you</span></h2>
@@ -1019,6 +1020,13 @@
                 if (e.isIntersecting && !timer) { add(); timer = setInterval(add, 2600); }
                 else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
             })).observe(box);
+        })();
+
+        // ===== Run looping animations only while their section is on screen =====
+        (function () {
+            const zones = document.querySelectorAll('.anim-zone, .hero');
+            const zo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { rootMargin: '80px' });
+            zones.forEach(z => { z.classList.add('on'); zo.observe(z); });
         })();
 
         // ===== Stats counters =====
