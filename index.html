@@ -210,7 +210,9 @@
 
         .title-gem { display: inline-block; width: clamp(46px, 7vw, 76px); height: clamp(46px, 7vw, 76px); margin-bottom: .6rem;
             filter: drop-shadow(0 10px 24px rgba(91,60,196,.35)); animation: gemIn .8s cubic-bezier(.2,.9,.2,1) both, gemSpin 8s 1.5s ease-in-out infinite; }
-        .title-gem svg { width: 100%; height: 100%; }
+        .title-gem svg { width: 100%; height: 100%; animation: gemBlack 6s ease-in-out 1.5s infinite; }
+        /* Diamond turns from violet to black and back */
+        @keyframes gemBlack { 0%, 15% { filter: none; } 45%, 60% { filter: brightness(0) contrast(1); } 90%, 100% { filter: none; } }
         @keyframes gemIn { from { opacity: 0; transform: translateY(-30px) scale(.4) rotate(-40deg); } to { opacity: 1; transform: none; } }
         @keyframes gemSpin { 0%, 60% { transform: perspective(300px) rotateY(0); } 100% { transform: perspective(300px) rotateY(360deg); } }
 
