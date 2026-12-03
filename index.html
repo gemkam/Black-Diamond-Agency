@@ -22,7 +22,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Black Diamond | Websites, Online Stores and Business Apps</title>
     <meta name="description" content="Black Diamond by KS TECH LLC: live stores, business apps and design catalogs for businesses in Oman.">
-    <meta name="theme-color" content="#c5dce4">
+    <meta name="theme-color" content="#1f5c46">
     <meta name="color-scheme" content="light dark">
     <!-- Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -80,31 +80,31 @@
         }
     </script>
     <style>
-        /* Light: clean white with pale blue-grey */
+        /* Light: warm ivory with forest green */
         :root {
-            --bg: 247 249 250;
-            --soft: 233 241 244;
+            --bg: 251 249 245;
+            --soft: 243 238 229;
             --card: 255 255 255;
-            --line: 221 230 234;
-            --ink: 14 26 34;
-            --muted: 91 107 116;
-            --sky: 197 220 228;
-            --deep: 46 85 102;
-            --btn: 14 26 34;
+            --line: 232 225 212;
+            --ink: 28 36 31;
+            --muted: 104 108 98;
+            --sky: 218 233 222;
+            --deep: 31 92 70;
+            --btn: 31 92 70;
             --btnink: 255 255 255;
         }
-        /* Dark: deep navy */
+        /* Dark: deep forest */
         .dark {
-            --bg: 11 18 24;
-            --soft: 18 29 37;
-            --card: 21 33 42;
-            --line: 36 52 63;
-            --ink: 236 243 246;
-            --muted: 150 168 178;
-            --sky: 197 220 228;
-            --deep: 160 200 214;
-            --btn: 197 220 228;
-            --btnink: 11 18 24;
+            --bg: 16 22 19;
+            --soft: 23 31 27;
+            --card: 28 37 32;
+            --line: 44 56 49;
+            --ink: 240 238 230;
+            --muted: 160 166 156;
+            --sky: 52 84 68;
+            --deep: 134 205 170;
+            --btn: 134 205 170;
+            --btnink: 16 22 19;
         }
         html, body { background: rgb(var(--bg)); color: rgb(var(--ink)); }
         body { -webkit-tap-highlight-color: transparent; transition: background-color .4s ease, color .4s ease; }
@@ -127,22 +127,20 @@
 
         /* Cards */
         .bd-card { transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease, border-color .3s ease; }
-        .bd-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -24px rgb(14 26 34 / .28); border-color: rgb(var(--deep) / .5); }
+        .bd-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -24px rgb(31 92 70 / .25); border-color: rgb(var(--deep) / .5); }
         .bd-card img, .bd-card video { transition: transform .8s cubic-bezier(.25,1,.5,1); }
         .bd-card:hover img, .bd-card:hover video { transform: scale(1.05); }
-        .vtx { position: absolute; left: 0; bottom: 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; gap: 2px; padding: 26px 22px 12px 14px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); background: radial-gradient(120% 100% at 0% 100%, rgba(14,26,34,.65), rgba(14,26,34,0) 72%); }
-        .vtx.mid { top: 0; bottom: 0; width: 46%; justify-content: center; background: linear-gradient(90deg, rgba(14,26,34,.6), rgba(14,26,34,0)); }
-        .vtx.right { left: auto; right: 0; align-items: flex-end; text-align: right; padding: 26px 14px 12px 22px; background: radial-gradient(120% 100% at 100% 100%, rgba(14,26,34,.65), rgba(14,26,34,0) 72%); }
+        .vtx { position: absolute; left: 0; bottom: 0; z-index: 3; pointer-events: none; display: flex; flex-direction: column; gap: 2px; padding: 26px 22px 12px 14px; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.6); background: radial-gradient(120% 100% at 0% 100%, rgba(20,40,30,.65), rgba(20,40,30,0) 72%); }
+        .vtx.mid { top: 0; bottom: 0; width: 46%; justify-content: center; background: linear-gradient(90deg, rgba(20,40,30,.6), rgba(20,40,30,0)); }
+        .vtx.right { left: auto; right: 0; align-items: flex-end; text-align: right; padding: 26px 14px 12px 22px; background: radial-gradient(120% 100% at 100% 100%, rgba(20,40,30,.65), rgba(20,40,30,0) 72%); }
         .vtx b { font: italic 400 clamp(18px, 4.6vw, 22px)/1.05 "Instrument Serif", serif; }
-        .vtx span { font-size: 8.5px; letter-spacing: .24em; text-transform: uppercase; color: #c5dce4; font-weight: 700; }
+        .vtx span { font-size: 8.5px; letter-spacing: .24em; text-transform: uppercase; color: #f2c46b; font-weight: 700; }
         .vtx small { font-size: 9.5px; line-height: 1.4; opacity: .9; margin-top: 1px; }
 
         /* Filter chips */
         .chip { transition: all .2s ease; }
         .chip.active { background: rgb(var(--btn)); color: rgb(var(--btnink)); border-color: rgb(var(--btn)); }
 
-        /* Number tags 01 to 04 */
-        .num { font: italic 400 2.4rem/1 "Instrument Serif", serif; color: rgb(var(--deep)); }
 
         /* FAQ */
         details summary { list-style: none; cursor: pointer; }
@@ -170,7 +168,7 @@
 
         /* Install app button */
         #installBtn { animation: bdGlow 2.4s ease-in-out infinite; }
-        @keyframes bdGlow { 0%,100% { box-shadow: 0 12px 30px rgba(14,26,34,.35), 0 0 0 0 rgba(46,85,102,.45); } 50% { box-shadow: 0 12px 30px rgba(14,26,34,.35), 0 0 0 12px rgba(46,85,102,0); } }
+        @keyframes bdGlow { 0%,100% { box-shadow: 0 12px 30px rgba(31,92,70,.35), 0 0 0 0 rgba(217,164,65,.5); } 50% { box-shadow: 0 12px 30px rgba(31,92,70,.35), 0 0 0 12px rgba(217,164,65,0); } }
         #installBtn .bd-arrow { animation: bdBounce 1.6s ease-in-out infinite; }
         @keyframes bdBounce { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
         .bd-standalone #installBtn { display: none !important; }
@@ -193,8 +191,8 @@
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-bd-muted">
                 <a href="#overview" class="hover:text-bd-ink transition-colors">Home</a>
                 <a href="#services" class="hover:text-bd-ink transition-colors">Services</a>
-                <a href="#catalogs" class="hover:text-bd-ink transition-colors">Our work</a>
-                <a href="#process" class="hover:text-bd-ink transition-colors">How we work</a>
+                <a href="#catalogs" class="hover:text-bd-ink transition-colors">Portfolio</a>
+                <a href="#process" class="hover:text-bd-ink transition-colors">Process</a>
                 <a href="#faq" class="hover:text-bd-ink transition-colors">FAQ</a>
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -202,7 +200,7 @@
                     <svg class="icon-sun w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
                     <svg class="icon-moon w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
                 </button>
-                <span class="hidden sm:inline-flex"><a href="#enquire" class="pill pill-dark !py-2.5 !px-5">Let's talk <span class="ar">&rarr;</span></a></span>
+                <span class="hidden sm:inline-flex"><a href="#enquire" class="pill pill-dark !py-2.5 !px-5">Start a project <span class="ar">&rarr;</span></a></span>
                 <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 flex items-center justify-center text-bd-ink" aria-label="Toggle Menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
@@ -211,10 +209,10 @@
         <div id="mobileMenu" class="hidden md:hidden bg-bd-card border-b border-bd-line px-6 py-5 space-y-4 text-base font-medium">
             <a href="#overview" onclick="toggleMobileMenu()" class="block text-bd-ink">Home</a>
             <a href="#services" onclick="toggleMobileMenu()" class="block text-bd-ink">Services</a>
-            <a href="#catalogs" onclick="toggleMobileMenu()" class="block text-bd-ink">Our work</a>
-            <a href="#process" onclick="toggleMobileMenu()" class="block text-bd-ink">How we work</a>
+            <a href="#catalogs" onclick="toggleMobileMenu()" class="block text-bd-ink">Portfolio</a>
+            <a href="#process" onclick="toggleMobileMenu()" class="block text-bd-ink">Process</a>
             <a href="#faq" onclick="toggleMobileMenu()" class="block text-bd-ink">FAQ</a>
-            <a href="#enquire" onclick="toggleMobileMenu()" class="pill pill-dark w-full justify-center">Let's talk <span class="ar">&rarr;</span></a>
+            <a href="#enquire" onclick="toggleMobileMenu()" class="pill pill-dark w-full justify-center">Start a project <span class="ar">&rarr;</span></a>
         </div>
     </header>
 
@@ -222,31 +220,31 @@
     <section id="overview" class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-12 grid lg:grid-cols-2 gap-12 items-center">
         <div>
             <span class="reveal inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">
-                <span class="w-2 h-2 rounded-full bg-bd-deep"></span> Websites &amp; Apps &middot; Muscat, Oman
+                <span class="w-2 h-2 rounded-full bg-bd-deep"></span> Built by KS TECH LLC in Muscat
             </span>
             <h1 class="reveal mt-5 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl font-bold text-bd-ink">
-                Digital work that<br><span class="it font-normal text-bd-deep">sells for you</span>
+                Your business,<br><span class="it font-normal text-bd-deep">ready on every screen</span>
             </h1>
             <p class="reveal mt-6 text-base sm:text-lg text-bd-muted max-w-xl leading-relaxed">
-                Websites, online stores and business apps built for businesses in Oman. Open any live project below, try it yourself, then tell us what you need.
+                From a bakery menu to a full ERP, these are real projects running today. Tap any one, use it like a customer, and picture it with your name on it.
             </p>
             <div class="reveal mt-8 flex flex-wrap gap-3">
-                <a href="#catalogs" class="pill pill-dark">See our work <span class="ar">&rarr;</span></a>
-                <a href="#enquire" class="pill pill-line">Contact us</a>
+                <a href="#catalogs" class="pill pill-dark">Browse the portfolio <span class="ar">&rarr;</span></a>
+                <a href="#enquire" class="pill pill-line">Ask a question</a>
             </div>
             <!-- Stats -->
             <div class="reveal mt-10 grid grid-cols-3 max-w-md divide-x divide-bd-line border-y border-bd-line">
                 <div class="py-4 pr-3">
                     <div class="text-3xl sm:text-4xl font-bold text-bd-ink" data-count="total">0</div>
-                    <div class="text-xs text-bd-muted mt-1">Showcases</div>
+                    <div class="text-xs text-bd-muted mt-1">Projects</div>
                 </div>
                 <div class="py-4 px-3">
                     <div class="text-3xl sm:text-4xl font-bold text-bd-ink" data-count="live">0</div>
-                    <div class="text-xs text-bd-muted mt-1">Live apps &amp; stores</div>
+                    <div class="text-xs text-bd-muted mt-1">Running live</div>
                 </div>
                 <div class="py-4 pl-3">
                     <div class="text-3xl sm:text-4xl font-bold text-bd-ink" data-count="design">0</div>
-                    <div class="text-xs text-bd-muted mt-1">Design catalogs</div>
+                    <div class="text-xs text-bd-muted mt-1">Brand designs</div>
                 </div>
             </div>
         </div>
@@ -271,7 +269,7 @@
                         <img src="img/sculpted-slice.jpg?v=2" alt="Sculpted Slice bakery menu" class="w-full block aspect-[8/5] object-cover">
                     </a>
                     <div class="col-span-2 bg-white rounded-2xl shadow-xl p-4 flex flex-col justify-center">
-                        <div class="text-2xl sm:text-3xl font-bold text-[#0e1a22] leading-none">1 week</div>
+                        <div class="text-2xl sm:text-3xl font-bold text-[#1f5c46] leading-none">1 week</div>
                         <div class="text-[11px] sm:text-xs text-slate-600 leading-snug mt-2">free trial on Daftar ERP</div>
                     </div>
                 </div>
@@ -282,7 +280,7 @@
     <!-- Project strip -->
     <section class="border-y border-bd-line bg-bd-card/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center gap-4">
-            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-muted shrink-0">Built and running in Oman</span>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-muted shrink-0">Projects in this portfolio</span>
             <div class="marquee flex-1"><div id="strip" class="marquee-track text-lg sm:text-xl font-semibold text-bd-muted/80 whitespace-nowrap"></div></div>
         </div>
     </section>
@@ -290,8 +288,8 @@
     <!-- Services -->
     <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
         <div class="reveal max-w-2xl">
-            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">What we build</span>
-            <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Four ways to put your business <span class="it font-normal text-bd-deep">online</span></h2>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">Services</span>
+            <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">What we can <span class="it font-normal text-bd-deep">build for you</span></h2>
         </div>
         <div id="svc" class="mt-12 grid sm:grid-cols-2 gap-5"></div>
     </section>
@@ -301,9 +299,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
                 <div class="max-w-2xl">
-                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">Selected work</span>
-                    <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Open it, try it, <span class="it font-normal text-bd-deep">then decide</span></h2>
-                    <p class="mt-4 text-bd-muted">Live apps and stores are real and working. Design catalogs show the look we can build for your brand.</p>
+                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">Portfolio</span>
+                    <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Real projects you can <span class="it font-normal text-bd-deep">open right now</span></h2>
+                    <p class="mt-4 text-bd-muted">Green badge means it is live and working. Brand designs show the style we can create for your shop, salon or showroom.</p>
                 </div>
             </div>
             <div id="filters" class="reveal mt-10 flex flex-wrap gap-2"></div>
@@ -314,8 +312,8 @@
     <!-- How we work -->
     <section id="process" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
         <div class="reveal max-w-2xl">
-            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">How we work</span>
-            <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Four steps, <span class="it font-normal text-bd-deep">no surprises</span></h2>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">Process</span>
+            <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">From first chat to <span class="it font-normal text-bd-deep">going live</span></h2>
         </div>
         <div id="steps" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </section>
@@ -325,7 +323,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
             <div class="reveal text-center">
                 <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">FAQ</span>
-                <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Questions people <span class="it font-normal text-bd-deep">ask first</span></h2>
+                <h2 class="mt-4 text-4xl sm:text-5xl font-bold text-bd-ink leading-tight">Good to <span class="it font-normal text-bd-deep">know</span></h2>
             </div>
             <div id="faqList" class="mt-12 divide-y divide-bd-line border-y border-bd-line"></div>
         </div>
@@ -333,13 +331,13 @@
 
     <!-- Closing band -->
     <section class="px-4 sm:px-6">
-        <div class="reveal max-w-7xl mx-auto rounded-[2rem] bg-[#0e1a22] text-white px-6 sm:px-14 py-14 sm:py-20 relative overflow-hidden">
-            <div class="absolute -right-20 -bottom-24 w-80 h-80 rounded-full bg-[#c5dce4]/20 blur-3xl"></div>
-            <h2 class="relative text-4xl sm:text-6xl font-bold leading-tight max-w-3xl">Tell us the job your business <span class="it font-normal text-[#c5dce4]">still does by hand</span></h2>
-            <p class="relative mt-5 text-white/70 max-w-xl">Bookings, invoices, orders, stock or a simple menu. We will show you a working version before you commit.</p>
+        <div class="reveal max-w-7xl mx-auto rounded-[2rem] bg-[#1f5c46] text-white px-6 sm:px-14 py-14 sm:py-20 relative overflow-hidden">
+            <div class="absolute -right-20 -bottom-24 w-80 h-80 rounded-full bg-[#f2c46b]/20 blur-3xl"></div>
+            <h2 class="relative text-4xl sm:text-6xl font-bold leading-tight max-w-3xl">Ready to see your own <span class="it font-normal text-[#f2c46b]">brand in here?</span></h2>
+            <p class="relative mt-5 text-white/70 max-w-xl">Share your logo and what you sell. We prepare a sample on your name so you can see it on your phone before deciding.</p>
             <div class="relative mt-8 flex flex-wrap gap-3">
-                <a href="#enquire" class="pill bg-[#c5dce4] text-[#0e1a22] hover:-translate-y-0.5">Book a call <span class="ar">&rarr;</span></a>
-                <a href="https://wa.me/96897312049" target="_blank" rel="noopener" class="pill border border-white/30 text-white hover:border-white">WhatsApp us <span class="ar">&rarr;</span></a>
+                <a href="#enquire" class="pill bg-[#f2c46b] text-[#1f5c46] hover:-translate-y-0.5">Request a sample <span class="ar">&rarr;</span></a>
+                <a href="https://wa.me/96897312049" target="_blank" rel="noopener" class="pill border border-white/30 text-white hover:border-white">Chat on WhatsApp <span class="ar">&rarr;</span></a>
             </div>
         </div>
     </section>
@@ -348,8 +346,8 @@
     <section id="enquire" class="max-w-3xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
         <div class="reveal bg-bd-card border border-bd-line rounded-3xl p-6 sm:p-10 shadow-sm">
             <div class="mb-8">
-                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">Let's talk</span>
-                <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-bd-ink">Send us your <span class="it font-normal text-bd-deep">enquiry</span></h2>
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">Contact</span>
+                <h2 class="mt-3 text-3xl sm:text-4xl font-bold text-bd-ink">Tell us about <span class="it font-normal text-bd-deep">your project</span></h2>
                 <p class="text-bd-muted text-sm mt-3">Want a website or app like these? Leave your details and we will get back to you.</p>
             </div>
             <form id="enqForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
@@ -395,14 +393,14 @@
             <div class="lg:col-span-2">
                 <div class="text-2xl font-bold text-bd-ink">Black <span class="it font-normal">Diamond</span></div>
                 <p class="mt-3 text-bd-muted max-w-sm">Websites, online stores and business apps built for your brand.</p>
-                <a href="#enquire" class="pill pill-dark mt-6">Let's talk <span class="ar">&rarr;</span></a>
+                <a href="#enquire" class="pill pill-dark mt-6">Start a project <span class="ar">&rarr;</span></a>
             </div>
             <div>
-                <div class="font-semibold text-bd-ink mb-3">Explore</div>
+                <div class="font-semibold text-bd-ink mb-3">Pages</div>
                 <ul class="space-y-2 text-bd-muted">
                     <li><a href="#services" class="hover:text-bd-ink">Services</a></li>
-                    <li><a href="#catalogs" class="hover:text-bd-ink">Our work</a></li>
-                    <li><a href="#process" class="hover:text-bd-ink">How we work</a></li>
+                    <li><a href="#catalogs" class="hover:text-bd-ink">Portfolio</a></li>
+                    <li><a href="#process" class="hover:text-bd-ink">Process</a></li>
                     <li><a href="#faq" class="hover:text-bd-ink">FAQ</a></li>
                 </ul>
             </div>
@@ -424,8 +422,8 @@
     </footer>
 
     <!-- Install app (bottom right, always visible) -->
-    <button id="installBtn" onclick="installApp()" class="fixed bottom-5 right-5 z-[60] flex items-center gap-3 pl-3 pr-5 py-3 rounded-2xl bg-[#0e1a22] text-white font-semibold border border-white/10 hover:-translate-y-1 transition-all" aria-label="Install the Black Diamond app">
-        <span class="w-10 h-10 rounded-xl bg-[#c5dce4] text-[#0e1a22] flex items-center justify-center">
+    <button id="installBtn" onclick="installApp()" class="fixed bottom-5 right-5 z-[60] flex items-center gap-3 pl-3 pr-5 py-3 rounded-2xl bg-[#1f5c46] text-white font-semibold border border-white/10 hover:-translate-y-1 transition-all" aria-label="Install the Black Diamond app">
+        <span class="w-10 h-10 rounded-xl bg-[#f2c46b] text-[#1f5c46] flex items-center justify-center">
             <svg class="bd-arrow w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
         </span>
         <span class="text-left leading-tight">
@@ -449,7 +447,7 @@
     <!-- Cookie consent -->
     <div id="cookieBar" class="hidden fixed z-[65] left-3 right-3 bottom-24 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-md bg-bd-card border border-bd-line rounded-2xl shadow-2xl p-5">
         <div class="flex items-start gap-3">
-            <span class="w-9 h-9 shrink-0 rounded-full bg-bd-sky text-[#0e1a22] flex items-center justify-center">
+            <span class="w-9 h-9 shrink-0 rounded-full bg-bd-sky text-[#1f5c46] flex items-center justify-center">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 109 9 3 3 0 01-3-3 3 3 0 01-3-3 3 3 0 01-3-3z"/><circle cx="8.5" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="16" r="1" fill="currentColor"/><circle cx="15.5" cy="13" r="1" fill="currentColor"/></svg>
             </span>
             <div class="text-sm">
@@ -458,8 +456,8 @@
             </div>
         </div>
         <div id="cookiePrefs" class="hidden mt-4 space-y-3 text-sm border-t border-bd-line pt-4">
-            <label class="flex items-center justify-between gap-3"><span><b class="text-bd-ink">Essential</b><span class="block text-xs text-bd-muted">Needed for the site to work</span></span><input type="checkbox" checked disabled class="w-5 h-5 accent-[#2e5566]"></label>
-            <label class="flex items-center justify-between gap-3 cursor-pointer"><span><b class="text-bd-ink">Analytics</b><span class="block text-xs text-bd-muted">Helps us see which pages are useful</span></span><input id="ckAnalytics" type="checkbox" class="w-5 h-5 accent-[#2e5566]"></label>
+            <label class="flex items-center justify-between gap-3"><span><b class="text-bd-ink">Essential</b><span class="block text-xs text-bd-muted">Needed for the site to work</span></span><input type="checkbox" checked disabled class="w-5 h-5 accent-[#1f5c46]"></label>
+            <label class="flex items-center justify-between gap-3 cursor-pointer"><span><b class="text-bd-ink">Analytics</b><span class="block text-xs text-bd-muted">Helps us see which pages are useful</span></span><input id="ckAnalytics" type="checkbox" class="w-5 h-5 accent-[#1f5c46]"></label>
         </div>
         <div class="mt-4 flex flex-wrap gap-2">
             <button onclick="setCookies(true)" class="pill pill-dark !py-2.5 !px-4 !text-sm">Accept all</button>
@@ -564,15 +562,15 @@
         function cardHTML(c, i) {
             const status = c.live
                 ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 dark:bg-emerald-900/30 dark:text-emerald-300 px-2.5 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Live</span>'
-                : '<span class="text-[11px] font-semibold text-bd-muted bg-bd-soft px-2.5 py-1 rounded-full">Design catalog</span>';
-            const badge = c.badge && c.badge !== 'Live' ? `<span class="absolute top-3 right-3 z-10 text-[11px] font-semibold px-2.5 py-1 bg-white/95 text-[#0e1a22] rounded-full shadow">${c.badge}</span>` : '';
+                : '<span class="text-[11px] font-semibold text-bd-muted bg-bd-soft px-2.5 py-1 rounded-full">Brand design</span>';
+            const badge = c.badge && c.badge !== 'Live' ? `<span class="absolute top-3 right-3 z-10 text-[11px] font-semibold px-2.5 py-1 bg-white/95 text-[#1f5c46] rounded-full shadow">${c.badge}</span>` : '';
             const media = c.video
                 ? `<video src="${c.video}" poster="${c.img}" autoplay muted loop playsinline preload="metadata" aria-label="${c.name}" class="w-full h-full object-cover"></video>`
                 : `<img src="${c.img}" alt="${c.name}" loading="lazy" class="w-full h-full object-cover">`;
             return `
             <div class="bd-card reveal group bg-bd-card rounded-2xl overflow-hidden border border-bd-line flex flex-col relative" data-group="${c.group}" style="transition-delay:${(i % 3) * 80}ms">
                 ${badge}
-                <button onclick="shareCard(${i})" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-white/90 text-[#0e1a22] flex items-center justify-center shadow hover:bg-white transition-all active:scale-90" aria-label="Share ${c.name}" title="Share">
+                <button onclick="shareCard(${i})" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-white/90 text-[#1f5c46] flex items-center justify-center shadow hover:bg-white transition-all active:scale-90" aria-label="Share ${c.name}" title="Share">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path stroke-linecap="round" d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
                 </button>
                 <div class="h-52 sm:h-56 w-full overflow-hidden relative bg-bd-soft">
@@ -624,51 +622,56 @@
             document.getElementById('strip').innerHTML = row + row;
         })();
 
-        // ===== Services 01 to 04 =====
+        // ===== Services =====
+        const ICONS = {
+            web: '<path stroke-linecap="round" stroke-linejoin="round" d="M3 5h18v12H3zM8 21h8M12 17v4"/>',
+            store: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16l-1.5 12h-13zM9 7V5a3 3 0 016 0v2"/>',
+            app: '<path stroke-linecap="round" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+            care: '<path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z M9 12l2 2 4-4"/>'
+        };
         const services = [
-            { t: 'Websites and digital menus', d: 'A fast, mobile-first site or menu that customers can open from a QR code or a WhatsApp link.',
-              p: [['Order on WhatsApp', 'customers pick items and send the order in one tap'], ['Your brand', 'your logo, photos, colours and OMR prices']],
-              tags: ['QR menu', 'Digital card', 'WhatsApp', 'Arabic & English'] },
-            { t: 'Online stores', d: 'Full stores with categories, cart, Cash on Delivery and an admin panel to manage products and orders.',
-              p: [['Sell every day', 'your store keeps taking orders while you sleep'], ['Easy to run', 'add products, prices and stock from your phone']],
-              tags: ['E-commerce', 'COD', 'Admin panel', 'OMR'] },
-            { t: 'Business apps', d: 'ERP, quotations and invoices, bookings and staff dashboards built around how your team already works.',
-              p: [['Less paperwork', 'bills, salaries, stock and approvals in one place'], ['Live status', 'see bookings, sales and balances in real time']],
-              tags: ['ERP', 'Invoicing', 'Bookings', 'Reports'] },
-            { t: 'Install, hosting and support', d: 'Every project installs like an app on mobile and desktop, and we keep it running after launch.',
-              p: [['App on every device', 'one tap install, no app store needed'], ['Monthly care', 'updates, fixes and backups handled for you']],
-              tags: ['Installable app', 'Hosting', 'Backups', 'AMC'] }
+            { i: 'web', t: 'Business websites', d: 'A clean site, digital menu or business card your customers open from a link or QR code.',
+              p: ['Orders and enquiries straight to WhatsApp', 'Your logo, photos and prices in OMR', 'English and Arabic'] },
+            { i: 'store', t: 'E-commerce stores', d: 'Product pages, cart and Cash on Delivery, with a simple panel to add items and follow orders.',
+              p: ['Categories, offers and search', 'Order list you can manage from your phone', 'Delivery across Oman'] },
+            { i: 'app', t: 'Custom business software', d: 'ERP, invoicing, booking and staff tools shaped around the way your company already works.',
+              p: ['Bills, salaries, stock and approvals', 'Live dashboards and printable reports', 'Separate logins for each staff role'] },
+            { i: 'care', t: 'Hosting and monthly care', d: 'We host it, keep it updated and help your team, so you can focus on running the business.',
+              p: ['Installs like an app on phone and PC', 'Regular backups and fixes', 'Local support in Muscat'] }
         ];
         document.getElementById('svc').innerHTML = services.map((s, i) => `
-            <div class="reveal bg-bd-card border border-bd-line rounded-2xl p-6 sm:p-8 flex flex-col" style="transition-delay:${(i % 2) * 90}ms">
-                <div class="num">0${i + 1}</div>
-                <h3 class="mt-5 text-2xl font-bold text-bd-ink">${s.t}</h3>
-                <p class="mt-3 text-bd-muted leading-relaxed">${s.d}</p>
-                <ul class="mt-5 space-y-3 text-sm">${s.p.map(x => `<li class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-bd-deep shrink-0"></span><span><b class="text-bd-ink">${x[0]}:</b> <span class="text-bd-muted">${x[1]}</span></span></li>`).join('')}</ul>
-                <div class="mt-6 pt-5 border-t border-bd-line flex flex-wrap gap-2">${s.tags.map(t => `<span class="text-xs font-medium px-3 py-1 rounded-full bg-bd-soft text-bd-muted">${t}</span>`).join('')}</div>
+            <div class="reveal bg-bd-card border border-bd-line rounded-3xl p-6 sm:p-8 flex gap-5" style="transition-delay:${(i % 2) * 90}ms">
+                <span class="w-12 h-12 shrink-0 rounded-2xl bg-bd-sky text-bd-deep flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${ICONS[s.i]}</svg>
+                </span>
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-bd-ink">${s.t}</h3>
+                    <p class="mt-2 text-bd-muted leading-relaxed">${s.d}</p>
+                    <ul class="mt-4 space-y-2 text-sm text-bd-ink">${s.p.map(x => `<li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-bd-deep shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5 9-10"/></svg>${x}</li>`).join('')}</ul>
+                </div>
             </div>`).join('');
 
-        // ===== How we work =====
+        // ===== Process =====
         const steps = [
-            ['Talk', 'A short call or visit to understand your business and what takes too much time today.'],
-            ['Demo', 'We show you a working sample built on your own name, menu or products.'],
-            ['Build', 'We finish it with you, test it on your phone and train your staff.'],
-            ['Support', 'Launch, install on your devices, then monthly care so it keeps running.']
+            ['Chat', 'You tell us about your business, your customers and what you want to improve.'],
+            ['Sample', 'We prepare a sample with your name and products so you can try it on your phone.'],
+            ['Build', 'We complete every page and feature, then test everything with you and your staff.'],
+            ['Care', 'We launch, install it on your devices and stay available for updates and help.']
         ];
         document.getElementById('steps').innerHTML = steps.map((s, i) => `
-            <div class="reveal border-t-2 border-bd-ink pt-6" style="transition-delay:${i * 80}ms">
-                <div class="text-sm font-semibold text-bd-deep">Step ${i + 1}</div>
-                <h3 class="mt-2 text-2xl font-bold text-bd-ink">${s[0]}</h3>
-                <p class="mt-3 text-bd-muted leading-relaxed">${s[1]}</p>
+            <div class="reveal relative bg-bd-card border border-bd-line rounded-3xl p-6" style="transition-delay:${i * 80}ms">
+                <span class="w-10 h-10 rounded-full bg-bd-btn text-bd-btnink flex items-center justify-center font-bold">${i + 1}</span>
+                <h3 class="mt-4 text-xl font-bold text-bd-ink">${s[0]}</h3>
+                <p class="mt-2 text-bd-muted leading-relaxed text-sm">${s[1]}</p>
             </div>`).join('');
 
         // ===== FAQ =====
         const faqs = [
-            ['Are these real working apps?', 'Yes. Cards marked Live are real apps and stores you can open and use now. Design catalogs show the look we can build for your brand.'],
-            ['Can I try before I pay?', 'Yes. You can test the live apps yourself, and Daftar ERP has a one week free trial. For your own project we show you a working demo first.'],
-            ['Does it work in Arabic?', 'Yes. We build in English and Arabic, and can add other languages when your customers need them.'],
-            ['Can it be installed on phones?', 'Yes. Our apps install on Android, iPhone and desktop straight from the browser, with no app store needed.'],
-            ['Who looks after it after launch?', 'We do. KS TECH LLC in Muscat offers monthly support for updates, fixes and backups.']
+            ['Which projects can I actually use?', 'Every card with the green Live badge is a working app or store. Open it and click around like a real customer.'],
+            ['Is there a trial?', 'Daftar ERP comes with one week free when you sign up. For new projects we first show you a sample on your own name.'],
+            ['Can my site be in Arabic?', 'Yes. Projects can run in English and Arabic, and other languages can be added if your customers need them.'],
+            ['Do customers need an app store?', 'No. Your site installs straight from the browser on Android, iPhone and computers, and opens like a normal app.'],
+            ['What happens after it goes live?', 'KS TECH LLC hosts it and provides monthly care: updates, fixes, backups and help for your team.']
         ];
         document.getElementById('faqList').innerHTML = faqs.map(f => `
             <details class="reveal group py-5">
@@ -717,7 +720,7 @@
         function toggleTheme() {
             const dark = document.documentElement.classList.toggle('dark');
             try { localStorage.setItem('bd-theme', dark ? 'dark' : 'light'); } catch (e) {}
-            document.querySelector('meta[name=theme-color]').setAttribute('content', dark ? '#0b1218' : '#c5dce4');
+            document.querySelector('meta[name=theme-color]').setAttribute('content', dark ? '#101613' : '#1f5c46');
         }
 
         // ===== Mobile menu =====
