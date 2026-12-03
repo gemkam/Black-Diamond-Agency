@@ -50,9 +50,9 @@
         })();
     </script>
     <!-- Tailwind compiled ahead of time (fast load). Rebuild: npx tailwindcss@3 -i tw-src.css -o tw.css --minify -->
-    <link rel="stylesheet" href="/tw.css?v=6">
+    <link rel="stylesheet" href="/tw.css?v=7">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..800;1,6..96,500..700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <style>
         /* Light: pearl with lilac, rose, peach and mint */
         :root {
@@ -91,7 +91,9 @@
         }
         :root { --g1: 228 214 255; --g2: 240 230 255; --g3: 155 123 255; }
         .dark { --g1: 26 58 45; --g2: 120 90 30; --g3: 134 205 170; }
-        h1, h2, .font-display { font-family: "Bricolage Grotesque", Inter, sans-serif; }
+        h1, h2, h3, .font-display { font-family: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif; font-optical-sizing: auto; }
+        h2 { font-weight: 700 !important; letter-spacing: -0.015em; }
+        h3 { font-weight: 700 !important; letter-spacing: -0.005em; }
 
         /* Wordmark */
         .wm-gem { background: linear-gradient(140deg, #2a7a5c, #1f5c46 45%, #c99a3b); box-shadow: 0 6px 18px -6px rgba(31,92,70,.6), inset 0 1px 0 rgba(255,255,255,.35); }
@@ -117,7 +119,7 @@
         .glass { background: rgb(var(--card) / .9); }
         .grad-text { background: linear-gradient(100deg, rgb(var(--deep)), #c99a3b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .dark .grad-text { background-image: linear-gradient(100deg, #86cdaa, #f2c46b); }
-        .it { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
+        .it { font-family: "Bodoni Moda", "Didot", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
         h1, h2, h3 { letter-spacing: -0.025em; }
 
         /* Pill buttons with arrow */
