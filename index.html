@@ -50,7 +50,7 @@
         })();
     </script>
     <!-- Tailwind compiled ahead of time (fast load). Rebuild: npx tailwindcss@3 -i tw-src.css -o tw.css --minify -->
-    <link rel="stylesheet" href="/tw.css?v=2">
+    <link rel="stylesheet" href="/tw.css?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <style>
@@ -261,6 +261,11 @@
         .chip.active { box-shadow: 0 6px 18px -8px var(--acc); }
         .wm-gem { background: linear-gradient(140deg, #f3eeff, color-mix(in srgb, var(--acc) 55%, #b9a3ff) 55%, #e4d6ff) !important; }
 
+        /* Product card shades */
+        .bd-card.tinted { background: radial-gradient(120% 70% at 100% 100%, color-mix(in srgb, var(--tint) 55%, #ffffff), transparent 70%), linear-gradient(180deg, var(--tint) 45%, color-mix(in srgb, var(--tint) 55%, #ffffff) 100%);
+            border: 1px solid color-mix(in srgb, var(--tint) 70%, #ffffff); box-shadow: 0 14px 30px -22px color-mix(in srgb, var(--tint) 80%, #5b3cc4); }
+        .bd-card.tinted:hover { box-shadow: 0 26px 50px -24px color-mix(in srgb, var(--tint) 60%, #5b3cc4); border-color: color-mix(in srgb, var(--tint) 40%, #7c5cf0); }
+        .bd-card.tinted .border-t { border-color: color-mix(in srgb, var(--tint) 80%, #ffffff); }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
             .reveal, .split .ch, .t-by, .intro-chip, .hero-sub, .hero-sub2, .hero-cta, .hero-show { opacity: 1 !important; transform: none !important; filter: none !important; }
@@ -654,6 +659,8 @@
 
         // ===== Render work cards =====
         const grid = document.getElementById('grid');
+        // Each product card gets its own soft shade (lavender family)
+        const TINTS = ['#e6d9ff', '#f4dcff', '#dde3ff', '#ffe0f0', '#e3d6ff', '#dbeeff', '#eedaff', '#ffe5ea'];
         function cardHTML(c, i) {
             const status = c.live
                 ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 dark:bg-emerald-900/30 dark:text-emerald-300 px-2.5 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Live</span>'
@@ -663,7 +670,7 @@
                 ? `<video src="${c.video}" poster="${c.img}" muted loop playsinline preload="none" data-lazyvid aria-label="${c.name}" class="w-full h-full object-cover"></video>`
                 : `<img src="${c.img}" alt="${c.name}" loading="lazy" class="w-full h-full object-cover">`;
             return `
-            <div class="bd-card reveal group glass rounded-2xl overflow-hidden border border-bd-line flex flex-col relative" data-group="${c.group}" style="transition-delay:${(i % 3) * 80}ms">
+            <div class="bd-card tinted reveal group rounded-2xl overflow-hidden flex flex-col relative" data-group="${c.group}" style="transition-delay:${(i % 3) * 80}ms; --tint:${TINTS[i % TINTS.length]}">
                 ${badge}
                 <button onclick="shareCard(${i})" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-white/90 text-[#7c5cf0] flex items-center justify-center shadow hover:bg-white transition-all active:scale-90" aria-label="Share ${c.name}" title="Share">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path stroke-linecap="round" d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
