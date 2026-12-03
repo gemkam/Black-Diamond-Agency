@@ -251,23 +251,29 @@
             </div>
         </div>
 
-        <!-- Hero visual -->
+        <!-- Hero visual: Daftar on top, Sculpted Slice and trial note below (no overlap) -->
         <div class="reveal relative">
-            <div class="rounded-[2rem] bg-bd-sky p-5 sm:p-8 aspect-[5/4] relative overflow-hidden">
-                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/40 blur-2xl"></div>
-                <div class="float-a relative rounded-2xl overflow-hidden shadow-2xl border border-white/60 bg-white w-[82%]">
+            <div class="rounded-[2rem] bg-bd-sky p-4 sm:p-7 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/40 blur-2xl pointer-events-none"></div>
+                <a href="https://daftar-gemkam.vercel.app/?intro" target="_blank" rel="noopener" class="float-a relative block rounded-2xl overflow-hidden shadow-xl border border-white/70 bg-white">
                     <div class="flex items-center gap-1.5 px-3 py-2 bg-white border-b border-slate-200">
                         <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-                        <span class="ml-2 text-[10px] text-slate-500 truncate">daftar-gemkam.vercel.app</span>
+                        <span class="ml-2 text-[10px] text-slate-500 truncate">Daftar ERP</span>
                     </div>
-                    <img src="img/daftar-dashboard.svg" alt="Daftar ERP dashboard" class="w-full block">
-                </div>
-                <div class="float-b absolute right-4 sm:right-8 bottom-4 sm:bottom-8 w-[38%] rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-white">
-                    <img src="img/sculpted-slice.jpg?v=2" alt="Sculpted Slice bakery menu" class="w-full aspect-[3/4] object-cover block">
-                </div>
-                <div class="absolute left-4 sm:left-8 bottom-5 sm:bottom-9 bg-white rounded-2xl shadow-xl px-4 py-3 max-w-[48%]">
-                    <div class="text-2xl sm:text-3xl font-bold text-[#0e1a22]">1 week</div>
-                    <div class="text-[11px] sm:text-xs text-slate-600 leading-snug">free trial on Daftar ERP, no card needed</div>
+                    <img src="img/daftar-dashboard.svg" alt="Daftar ERP dashboard" class="w-full block aspect-[8/5] object-cover">
+                </a>
+                <div class="relative mt-4 sm:mt-5 grid grid-cols-5 gap-4 sm:gap-5 items-stretch">
+                    <a href="https://baker-mocha.vercel.app/" target="_blank" rel="noopener" class="float-b col-span-3 block rounded-2xl overflow-hidden shadow-xl border border-white/70 bg-white">
+                        <div class="flex items-center gap-1.5 px-3 py-2 bg-white border-b border-slate-200">
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span><span class="w-2 h-2 rounded-full bg-slate-300"></span><span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            <span class="ml-1.5 text-[10px] text-slate-500 truncate">Sculpted Slice</span>
+                        </div>
+                        <img src="img/sculpted-slice.jpg?v=2" alt="Sculpted Slice bakery menu" class="w-full block aspect-[8/5] object-cover">
+                    </a>
+                    <div class="col-span-2 bg-white rounded-2xl shadow-xl p-4 flex flex-col justify-center">
+                        <div class="text-2xl sm:text-3xl font-bold text-[#0e1a22] leading-none">1 week</div>
+                        <div class="text-[11px] sm:text-xs text-slate-600 leading-snug mt-2">free trial on Daftar ERP</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -411,7 +417,7 @@
         </div>
         <div class="border-t border-bd-line">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-bd-muted">
-                <span>&copy; 2026 Black Diamond. All rights reserved.</span>
+                <span>&copy; 2026 Black Diamond. All rights reserved. <button onclick="openCookies()" class="underline underline-offset-2 hover:text-bd-ink ml-1">Cookie settings</button></span>
                 <span>Designed &amp; developed by <b class="text-bd-ink">KS TECH LLC</b>, Muscat, Sultanate of Oman</span>
             </div>
         </div>
@@ -437,6 +443,28 @@
             </div>
             <ol id="installSteps" class="text-sm space-y-2 list-decimal pl-5"></ol>
             <button onclick="closeInstallHelp()" class="mt-5 w-full pill pill-dark justify-center">Got it</button>
+        </div>
+    </div>
+
+    <!-- Cookie consent -->
+    <div id="cookieBar" class="hidden fixed z-[65] left-3 right-3 bottom-24 sm:bottom-5 sm:left-5 sm:right-auto sm:max-w-md bg-bd-card border border-bd-line rounded-2xl shadow-2xl p-5">
+        <div class="flex items-start gap-3">
+            <span class="w-9 h-9 shrink-0 rounded-full bg-bd-sky text-[#0e1a22] flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 109 9 3 3 0 01-3-3 3 3 0 01-3-3 3 3 0 01-3-3z"/><circle cx="8.5" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="16" r="1" fill="currentColor"/><circle cx="15.5" cy="13" r="1" fill="currentColor"/></svg>
+            </span>
+            <div class="text-sm">
+                <div class="font-semibold text-bd-ink">We use cookies</div>
+                <p class="text-bd-muted mt-1 leading-relaxed">We use essential cookies to run this site and remember your settings, like light or dark mode. With your permission we may also use analytics cookies to improve it.</p>
+            </div>
+        </div>
+        <div id="cookiePrefs" class="hidden mt-4 space-y-3 text-sm border-t border-bd-line pt-4">
+            <label class="flex items-center justify-between gap-3"><span><b class="text-bd-ink">Essential</b><span class="block text-xs text-bd-muted">Needed for the site to work</span></span><input type="checkbox" checked disabled class="w-5 h-5 accent-[#2e5566]"></label>
+            <label class="flex items-center justify-between gap-3 cursor-pointer"><span><b class="text-bd-ink">Analytics</b><span class="block text-xs text-bd-muted">Helps us see which pages are useful</span></span><input id="ckAnalytics" type="checkbox" class="w-5 h-5 accent-[#2e5566]"></label>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+            <button onclick="setCookies(true)" class="pill pill-dark !py-2.5 !px-4 !text-sm">Accept all</button>
+            <button onclick="setCookies(false)" class="pill pill-line !py-2.5 !px-4 !text-sm">Essential only</button>
+            <button id="ckBtn" onclick="cookieSettings()" class="text-sm font-semibold text-bd-ink underline underline-offset-4 px-2">Settings</button>
         </div>
     </div>
 
@@ -760,6 +788,28 @@
             const el = document.getElementById(id);
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
+
+        // ===== Cookie consent =====
+        function cookieConsent() { try { return JSON.parse(localStorage.getItem('bd-cookies') || 'null'); } catch (e) { return null; } }
+        function openCookies() {
+            const c = cookieConsent();
+            document.getElementById('ckAnalytics').checked = !!(c && c.analytics);
+            const bar = document.getElementById('cookieBar'); bar.classList.remove('hidden');
+        }
+        function cookieSettings() {
+            const p = document.getElementById('cookiePrefs'), b = document.getElementById('ckBtn');
+            if (p.classList.contains('hidden')) { p.classList.remove('hidden'); b.textContent = 'Save'; }
+            else setCookies(document.getElementById('ckAnalytics').checked);
+        }
+        function setCookies(analytics) {
+            const c = { essential: true, analytics: !!analytics, date: new Date().toISOString() };
+            try { localStorage.setItem('bd-cookies', JSON.stringify(c)); } catch (e) {}
+            document.getElementById('cookieBar').classList.add('hidden');
+            document.getElementById('cookiePrefs').classList.add('hidden');
+            document.getElementById('ckBtn').textContent = 'Settings';
+            document.dispatchEvent(new CustomEvent('bd-cookies', { detail: c }));
+        }
+        if (!cookieConsent()) setTimeout(openCookies, 1200);
 
         // ===== Install app (PWA) =====
         let bdPrompt = null;
