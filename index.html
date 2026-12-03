@@ -8,17 +8,17 @@
     <meta property="og:url" content="https://black-diamond-seven.vercel.app/">
     <meta property="og:title" content="Black Diamond | Websites, Online Stores and Business Apps">
     <meta property="og:description" content="Live stores, business apps and design catalogs built for businesses in Oman. By KS TECH LLC, Muscat.">
-    <meta property="og:image" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=3">
-    <meta property="og:image:secure_url" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=3">
+    <meta property="og:image" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=4">
+    <meta property="og:image:secure_url" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=4">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Black Diamond logo">
-    <meta itemprop="image" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=3">
+    <meta property="og:image:alt" content="Black Diamond portfolio by KS TECH LLC with Daftar ERP dashboard">
+    <meta itemprop="image" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=4">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Black Diamond | Websites, Online Stores and Business Apps">
     <meta name="twitter:description" content="Live stores, business apps and design catalogs. By KS TECH LLC, Muscat.">
-    <meta name="twitter:image" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=3">
+    <meta name="twitter:image" content="https://black-diamond-seven.vercel.app/og-image.jpg?v=4">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Black Diamond | Websites, Online Stores and Business Apps</title>
     <meta name="description" content="Black Diamond by KS TECH LLC: live stores, business apps and design catalogs for businesses in Oman.">
@@ -51,7 +51,7 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -73,7 +73,8 @@
                     },
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
-                        serif: ['"Instrument Serif"', 'Georgia', 'serif']
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        display: ['"Bricolage Grotesque"', 'Inter', 'sans-serif']
                     }
                 }
             }
@@ -106,8 +107,44 @@
             --btn: 134 205 170;
             --btnink: 16 22 19;
         }
-        html, body { background: rgb(var(--bg)); color: rgb(var(--ink)); }
-        body { -webkit-tap-highlight-color: transparent; transition: background-color .4s ease, color .4s ease; }
+        html { background: rgb(var(--bg)); }
+        body {
+            color: rgb(var(--ink)); -webkit-tap-highlight-color: transparent;
+            background:
+                radial-gradient(1100px 620px at -5% -8%, rgb(var(--g1) / .95), transparent 62%),
+                radial-gradient(900px 560px at 105% 2%, rgb(var(--g2) / .35), transparent 60%),
+                radial-gradient(1000px 700px at 50% 115%, rgb(var(--g3) / .18), transparent 60%),
+                rgb(var(--bg));
+            background-attachment: fixed;
+        }
+        :root { --g1: 214 234 220; --g2: 242 196 107; --g3: 31 92 70; }
+        .dark { --g1: 26 58 45; --g2: 120 90 30; --g3: 134 205 170; }
+        h1, h2, .font-display { font-family: "Bricolage Grotesque", Inter, sans-serif; }
+
+        /* Wordmark */
+        .wm-gem { background: linear-gradient(140deg, #2a7a5c, #1f5c46 45%, #c99a3b); box-shadow: 0 6px 18px -6px rgba(31,92,70,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+        .wm-a { font-family: Syne, Inter, sans-serif; font-weight: 800; letter-spacing: -0.04em; }
+        .wm-b { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400;
+                background: linear-gradient(100deg, #1f5c46 0%, #2f8a66 35%, #c99a3b 70%, #e7b75a 100%); background-size: 200% 100%;
+                -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: .08em;
+                animation: wmFlow 8s ease-in-out infinite; }
+        .dark .wm-b { background-image: linear-gradient(100deg, #86cdaa 0%, #b8e6cc 35%, #f2c46b 70%, #ffd98a 100%); }
+        @keyframes wmFlow { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+        /* Gradient panels and bands */
+        .hero-panel { background:
+                radial-gradient(420px 260px at 85% 10%, rgba(242,196,107,.45), transparent 70%),
+                radial-gradient(500px 320px at 0% 100%, rgba(134,205,170,.35), transparent 70%),
+                linear-gradient(140deg, #24694f 0%, #1a4d3b 55%, #10342a 100%); }
+        .hero-panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+                background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+                background-size: 28px 28px; -webkit-mask-image: radial-gradient(circle at 50% 40%, #000, transparent 75%); mask-image: radial-gradient(circle at 50% 40%, #000, transparent 75%); }
+        .band { background: linear-gradient(180deg, rgb(var(--soft) / .0), rgb(var(--soft) / .95) 12%, rgb(var(--soft) / .95) 88%, rgb(var(--soft) / 0)),
+                radial-gradient(700px 400px at 90% 20%, rgb(var(--g2) / .18), transparent 70%); }
+        .hero-panel > * { position: relative; z-index: 1; }
+        .glass { background: rgb(var(--card) / .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+        .grad-text { background: linear-gradient(100deg, rgb(var(--deep)), #c99a3b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .dark .grad-text { background-image: linear-gradient(100deg, #86cdaa, #f2c46b); }
         .it { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
         h1, h2, h3 { letter-spacing: -0.025em; }
 
@@ -184,9 +221,11 @@
     <!-- Header -->
     <header id="siteHeader" class="sticky top-0 z-50 bg-bd-bg/85 backdrop-blur-md border-b border-transparent transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2 text-xl sm:text-2xl font-bold tracking-tight text-bd-ink">
-                <svg class="w-6 h-6 text-bd-deep" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9l4-6zm1.2 2L4.6 9h3.9l1.6-4H7.2zm5 0l-1.6 4h2.8L11.8 5h.4zm2.7 0l1.6 4h3.9l-2.6-4h-2.9zM4.9 11l5.6 6.7L8.4 11H4.9zm5.6 0l1.5 5.4 1.5-5.4h-3zm5.1 0l-2.1 6.7 5.6-6.7h-3.5z"/></svg>
-                <span class="whitespace-nowrap">Black <span class="it text-[1.15em]">Diamond</span></span>
+            <a href="#" class="flex items-center gap-2.5 text-bd-ink">
+                <span class="wm-gem w-9 h-9 rounded-xl flex items-center justify-center text-white">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l4 6-10 12L2 9l4-6zm1.2 2L4.6 9h3.9l1.6-4H7.2zm5 0l-1.6 4h2.8L11.8 5h.4zm2.7 0l1.6 4h3.9l-2.6-4h-2.9zM4.9 11l5.6 6.7L8.4 11H4.9zm5.6 0l1.5 5.4 1.5-5.4h-3zm5.1 0l-2.1 6.7 5.6-6.7h-3.5z"/></svg>
+                </span>
+                <span class="whitespace-nowrap leading-none"><span class="wm-a text-[1.35rem] sm:text-[1.55rem]">Black</span><span class="wm-b text-[1.6rem] sm:text-[1.85rem] ml-1">Diamond</span></span>
             </a>
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-bd-muted">
                 <a href="#overview" class="hover:text-bd-ink transition-colors">Home</a>
@@ -222,8 +261,8 @@
             <span class="reveal inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-bd-deep">
                 <span class="w-2 h-2 rounded-full bg-bd-deep"></span> Built by KS TECH LLC in Muscat
             </span>
-            <h1 class="reveal mt-5 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-7xl font-bold text-bd-ink">
-                Your business,<br><span class="it font-normal text-bd-deep">ready on every screen</span>
+            <h1 class="reveal mt-5 text-[2.7rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem] font-extrabold tracking-tight text-bd-ink">
+                Your business,<br><span class="it font-normal grad-text">ready on every screen</span>
             </h1>
             <p class="reveal mt-6 text-base sm:text-lg text-bd-muted max-w-xl leading-relaxed">
                 From a bakery menu to a full ERP, these are real projects running today. Tap any one, use it like a customer, and picture it with your name on it.
@@ -251,16 +290,15 @@
 
         <!-- Hero visual: Daftar on top, Sculpted Slice and trial note below (no overlap) -->
         <div class="reveal relative">
-            <div class="rounded-[2rem] bg-bd-sky p-4 sm:p-7 relative overflow-hidden">
-                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-white/40 blur-2xl pointer-events-none"></div>
-                <a href="https://daftar-gemkam.vercel.app/?intro" target="_blank" rel="noopener" class="float-a relative block rounded-2xl overflow-hidden shadow-xl border border-white/70 bg-white">
+            <div class="hero-panel rounded-[2rem] p-4 sm:p-7 relative overflow-hidden shadow-[0_30px_60px_-25px_rgba(16,52,42,.6)]">
+                <a href="https://daftar-gemkam.vercel.app/?intro" target="_blank" rel="noopener" class="float-a relative z-10 block rounded-2xl overflow-hidden shadow-2xl border border-white/20 bg-white">
                     <div class="flex items-center gap-1.5 px-3 py-2 bg-white border-b border-slate-200">
                         <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
                         <span class="ml-2 text-[10px] text-slate-500 truncate">Daftar ERP</span>
                     </div>
                     <img src="img/daftar-dashboard.svg" alt="Daftar ERP dashboard" class="w-full block aspect-[8/5] object-cover">
                 </a>
-                <div class="relative mt-4 sm:mt-5 grid grid-cols-5 gap-4 sm:gap-5 items-stretch">
+                <div class="relative z-10 mt-4 sm:mt-5 grid grid-cols-5 gap-4 sm:gap-5 items-stretch">
                     <a href="https://baker-mocha.vercel.app/" target="_blank" rel="noopener" class="float-b col-span-3 block rounded-2xl overflow-hidden shadow-xl border border-white/70 bg-white">
                         <div class="flex items-center gap-1.5 px-3 py-2 bg-white border-b border-slate-200">
                             <span class="w-2 h-2 rounded-full bg-slate-300"></span><span class="w-2 h-2 rounded-full bg-slate-300"></span><span class="w-2 h-2 rounded-full bg-slate-300"></span>
@@ -268,9 +306,9 @@
                         </div>
                         <img src="img/sculpted-slice.jpg?v=2" alt="Sculpted Slice bakery menu" class="w-full block aspect-[8/5] object-cover">
                     </a>
-                    <div class="col-span-2 bg-white rounded-2xl shadow-xl p-4 flex flex-col justify-center">
-                        <div class="text-2xl sm:text-3xl font-bold text-[#1f5c46] leading-none">1 week</div>
-                        <div class="text-[11px] sm:text-xs text-slate-600 leading-snug mt-2">free trial on Daftar ERP</div>
+                    <div class="col-span-2 rounded-2xl p-4 flex flex-col justify-center bg-gradient-to-br from-[#f7d48a] to-[#d9a441] text-[#10342a] shadow-xl">
+                        <div class="font-display text-2xl sm:text-4xl font-extrabold leading-none">1 week</div>
+                        <div class="text-[11px] sm:text-xs font-semibold leading-snug mt-2 opacity-80">free trial on Daftar ERP</div>
                     </div>
                 </div>
             </div>
@@ -278,7 +316,7 @@
     </section>
 
     <!-- Project strip -->
-    <section class="border-y border-bd-line bg-bd-card/60">
+    <section class="border-y border-bd-line glass">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center gap-4">
             <span class="text-xs font-semibold uppercase tracking-[0.18em] text-bd-muted shrink-0">Projects in this portfolio</span>
             <div class="marquee flex-1"><div id="strip" class="marquee-track text-lg sm:text-xl font-semibold text-bd-muted/80 whitespace-nowrap"></div></div>
@@ -295,7 +333,7 @@
     </section>
 
     <!-- Our work (catalogs) -->
-    <section id="catalogs" class="bg-bd-soft py-20 sm:py-28">
+    <section id="catalogs" class="band py-20 sm:py-28">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
                 <div class="max-w-2xl">
@@ -331,8 +369,7 @@
 
     <!-- Closing band -->
     <section class="px-4 sm:px-6">
-        <div class="reveal max-w-7xl mx-auto rounded-[2rem] bg-[#1f5c46] text-white px-6 sm:px-14 py-14 sm:py-20 relative overflow-hidden">
-            <div class="absolute -right-20 -bottom-24 w-80 h-80 rounded-full bg-[#f2c46b]/20 blur-3xl"></div>
+        <div class="reveal hero-panel max-w-7xl mx-auto rounded-[2rem] text-white px-6 sm:px-14 py-14 sm:py-20 relative overflow-hidden">
             <h2 class="relative text-4xl sm:text-6xl font-bold leading-tight max-w-3xl">Ready to see your own <span class="it font-normal text-[#f2c46b]">brand in here?</span></h2>
             <p class="relative mt-5 text-white/70 max-w-xl">Share your logo and what you sell. We prepare a sample on your name so you can see it on your phone before deciding.</p>
             <div class="relative mt-8 flex flex-wrap gap-3">
@@ -391,7 +428,7 @@
     <footer class="border-t border-bd-line bg-bd-card">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
             <div class="lg:col-span-2">
-                <div class="text-2xl font-bold text-bd-ink">Black <span class="it font-normal">Diamond</span></div>
+                <div class="leading-none"><span class="wm-a text-2xl text-bd-ink">Black</span><span class="wm-b text-[1.9rem] ml-1">Diamond</span></div>
                 <p class="mt-3 text-bd-muted max-w-sm">Websites, online stores and business apps built for your brand.</p>
                 <a href="#enquire" class="pill pill-dark mt-6">Start a project <span class="ar">&rarr;</span></a>
             </div>
@@ -422,7 +459,7 @@
     </footer>
 
     <!-- Install app (bottom right, always visible) -->
-    <button id="installBtn" onclick="installApp()" class="fixed bottom-5 right-5 z-[60] flex items-center gap-3 pl-3 pr-5 py-3 rounded-2xl bg-[#1f5c46] text-white font-semibold border border-white/10 hover:-translate-y-1 transition-all" aria-label="Install the Black Diamond app">
+    <button id="installBtn" onclick="installApp()" class="fixed bottom-5 right-5 z-[60] flex items-center gap-3 pl-3 pr-5 py-3 rounded-2xl bg-gradient-to-br from-[#24694f] to-[#10342a] text-white font-semibold border border-white/10 hover:-translate-y-1 transition-all" aria-label="Install the Black Diamond app">
         <span class="w-10 h-10 rounded-xl bg-[#f2c46b] text-[#1f5c46] flex items-center justify-center">
             <svg class="bd-arrow w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
         </span>
@@ -568,7 +605,7 @@
                 ? `<video src="${c.video}" poster="${c.img}" autoplay muted loop playsinline preload="metadata" aria-label="${c.name}" class="w-full h-full object-cover"></video>`
                 : `<img src="${c.img}" alt="${c.name}" loading="lazy" class="w-full h-full object-cover">`;
             return `
-            <div class="bd-card reveal group bg-bd-card rounded-2xl overflow-hidden border border-bd-line flex flex-col relative" data-group="${c.group}" style="transition-delay:${(i % 3) * 80}ms">
+            <div class="bd-card reveal group glass rounded-2xl overflow-hidden border border-bd-line flex flex-col relative" data-group="${c.group}" style="transition-delay:${(i % 3) * 80}ms">
                 ${badge}
                 <button onclick="shareCard(${i})" class="absolute top-3 left-3 z-10 w-9 h-9 rounded-full bg-white/90 text-[#1f5c46] flex items-center justify-center shadow hover:bg-white transition-all active:scale-90" aria-label="Share ${c.name}" title="Share">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path stroke-linecap="round" d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
@@ -640,7 +677,7 @@
               p: ['Installs like an app on phone and PC', 'Regular backups and fixes', 'Local support in Muscat'] }
         ];
         document.getElementById('svc').innerHTML = services.map((s, i) => `
-            <div class="reveal bg-bd-card border border-bd-line rounded-3xl p-6 sm:p-8 flex gap-5" style="transition-delay:${(i % 2) * 90}ms">
+            <div class="reveal glass border border-bd-line rounded-3xl p-6 sm:p-8 flex gap-5" style="transition-delay:${(i % 2) * 90}ms">
                 <span class="w-12 h-12 shrink-0 rounded-2xl bg-bd-sky text-bd-deep flex items-center justify-center">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${ICONS[s.i]}</svg>
                 </span>
@@ -659,7 +696,7 @@
             ['Care', 'We launch, install it on your devices and stay available for updates and help.']
         ];
         document.getElementById('steps').innerHTML = steps.map((s, i) => `
-            <div class="reveal relative bg-bd-card border border-bd-line rounded-3xl p-6" style="transition-delay:${i * 80}ms">
+            <div class="reveal relative glass border border-bd-line rounded-3xl p-6" style="transition-delay:${i * 80}ms">
                 <span class="w-10 h-10 rounded-full bg-bd-btn text-bd-btnink flex items-center justify-center font-bold">${i + 1}</span>
                 <h3 class="mt-4 text-xl font-bold text-bd-ink">${s[0]}</h3>
                 <p class="mt-2 text-bd-muted leading-relaxed text-sm">${s[1]}</p>
